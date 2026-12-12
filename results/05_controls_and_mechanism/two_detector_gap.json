@@ -1,0 +1,449 @@
+{
+ "kind": "v13_gap_diag",
+ "designs": [
+  "s15850-T100",
+  "s35932-T100",
+  "s35932-T200",
+  "s38417-T100",
+  "s38417-T200",
+  "s38584-T100",
+  "s38584-T200"
+ ],
+ "per_design": {
+  "s15850-T100": {
+   "shipped": {
+    "celltype_L1": 1.386130452156067,
+    "gap": {
+     "in-deg": 0.15104899146472409,
+     "out-deg": 0.6326827004022458,
+     "dist-PI": 2.3200449668830845,
+     "dist-PO": 1.5929886841651233
+    },
+    "indeg_trojan": 2.185185185185185,
+    "indeg_host": 2.3633410672853827,
+    "compound_trojan": 0.03703703731298447,
+    "compound_host": 0.2125289887189865,
+    "n_trojan": 27
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "fanout",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 16
+    },
+    "celltype_L1": 0.9376563429832458,
+    "gap": {
+     "in-deg": 0.7346631410133659,
+     "out-deg": 0.5735951366391575,
+     "dist-PI": 1.872633860790624,
+     "dist-PO": 0.05903529902803037
+    },
+    "indeg_trojan": 3.24,
+    "indeg_host": 2.362667901806392,
+    "compound_trojan": 0.03999999910593033,
+    "compound_host": 0.21213524043560028,
+    "n_trojan": 25
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "nearest",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 16
+    },
+    "celltype_L1": 0.9398238658905029,
+    "gap": {
+     "in-deg": 0.5992325882735251,
+     "out-deg": 0.5875008302985423,
+     "dist-PI": 1.6663080612236876,
+     "dist-PO": 0.021157018696858144
+    },
+    "indeg_trojan": 3.08,
+    "indeg_host": 2.3639313861845155,
+    "compound_trojan": 0.03999999910593033,
+    "compound_host": 0.21279555559158325,
+    "n_trojan": 25
+   }
+  },
+  "s35932-T100": {
+   "shipped": {
+    "celltype_L1": 1.301437497138977,
+    "gap": {
+     "in-deg": 0.2031533697100461,
+     "out-deg": 0.4012913527167013,
+     "dist-PI": 1.0300633994483839,
+     "dist-PO": 0.8163727787092487
+    },
+    "indeg_trojan": 2.0,
+    "indeg_host": 2.1911168448212313,
+    "compound_trojan": 0.13333334028720856,
+    "compound_host": 0.10615554451942444,
+    "n_trojan": 15
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "fanout",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 9
+    },
+    "celltype_L1": 1.1696391105651855,
+    "gap": {
+     "in-deg": 1.0194580930268538,
+     "out-deg": 0.21352763664351748,
+     "dist-PI": 0.6324416530952237,
+     "dist-PO": 0.2787636706420557
+    },
+    "indeg_trojan": 3.1538461538461537,
+    "indeg_host": 2.1911168448212313,
+    "compound_trojan": 0.23076923191547394,
+    "compound_host": 0.10615554451942444,
+    "n_trojan": 13
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "fanout",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 9
+    },
+    "celltype_L1": 0.943481981754303,
+    "gap": {
+     "in-deg": 0.9450214972630856,
+     "out-deg": 0.15547360505838528,
+     "dist-PI": 0.32821498790766035,
+     "dist-PO": 0.238789946107502
+    },
+    "indeg_trojan": 3.0833333333333335,
+    "indeg_host": 2.1911168448212313,
+    "compound_trojan": 0.25,
+    "compound_host": 0.10615554451942444,
+    "n_trojan": 12
+   }
+  },
+  "s35932-T200": {
+   "shipped": {
+    "celltype_L1": 1.2176318168640137,
+    "gap": {
+     "in-deg": 0.26348515867657757,
+     "out-deg": 0.44601088181869714,
+     "dist-PI": 0.9864767742888847,
+     "dist-PO": 0.3110590051031507
+    },
+    "indeg_trojan": 2.4375,
+    "indeg_host": 2.1897823681298414,
+    "compound_trojan": 0.0,
+    "compound_host": 0.1062338650226593,
+    "n_trojan": 16
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "nearest",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 18
+    },
+    "celltype_L1": 1.2173433303833008,
+    "gap": {
+     "in-deg": 1.2075950616207418,
+     "out-deg": 1.8224046330317918,
+     "dist-PI": 0.978737973015495,
+     "dist-PO": 0.2847595169513759
+    },
+    "indeg_trojan": 3.3333333333333335,
+    "indeg_host": 2.1919897115561273,
+    "compound_trojan": 0.0,
+    "compound_host": 0.10582399368286133,
+    "n_trojan": 6
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 36
+    },
+    "celltype_L1": 0.993726909160614,
+    "gap": {
+     "in-deg": 0.9811805640671601,
+     "out-deg": 0.0008178046946552774,
+     "dist-PI": 0.7951841214198669,
+     "dist-PO": 0.04700818878732437
+    },
+    "indeg_trojan": 3.129032258064516,
+    "indeg_host": 2.189852398523985,
+    "compound_trojan": 0.19354838132858276,
+    "compound_host": 0.10627306252717972,
+    "n_trojan": 31
+   }
+  },
+  "s38417-T100": {
+   "shipped": {
+    "celltype_L1": 1.7736910581588745,
+    "gap": {
+     "in-deg": 0.2608526307769523,
+     "out-deg": 0.6055403213551188,
+     "dist-PI": 1.7959162165015974,
+     "dist-PO": 1.3113925991556583
+    },
+    "indeg_trojan": 2.3333333333333335,
+    "indeg_host": 2.6770501032088574,
+    "compound_trojan": 0.0,
+    "compound_host": 0.29348844289779663,
+    "n_trojan": 12
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "nearest",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 28
+    },
+    "celltype_L1": 1.517331838607788,
+    "gap": {
+     "in-deg": 1.6593627108917954,
+     "out-deg": 0.5997358729554818,
+     "dist-PI": 1.229204520022601,
+     "dist-PO": 0.7786323786220127
+    },
+    "indeg_trojan": 4.875,
+    "indeg_host": 2.6784710511523326,
+    "compound_trojan": 0.25,
+    "compound_host": 0.29304853081703186,
+    "n_trojan": 8
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 18
+    },
+    "celltype_L1": 1.341591715812683,
+    "gap": {
+     "in-deg": 1.5399315470814157,
+     "out-deg": 0.6047756348907756,
+     "dist-PI": 0.861449625042232,
+     "dist-PO": 1.0853785793073478
+    },
+    "indeg_trojan": 4.714285714285714,
+    "indeg_host": 2.6781156156156154,
+    "compound_trojan": 0.1428571492433548,
+    "compound_host": 0.2935435175895691,
+    "n_trojan": 7
+   }
+  },
+  "s38417-T200": {
+   "shipped": {
+    "celltype_L1": 1.773691177368164,
+    "gap": {
+     "in-deg": 0.3115115478265312,
+     "out-deg": 0.5335434360609288,
+     "dist-PI": 2.2807541482520604,
+     "dist-PO": 1.4171955284770492
+    },
+    "indeg_trojan": 2.2666666666666666,
+    "indeg_host": 2.6770501032088574,
+    "compound_trojan": 0.0,
+    "compound_host": 0.29348844289779663,
+    "n_trojan": 15
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "nearest",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 9
+    },
+    "celltype_L1": 1.0613206624984741,
+    "gap": {
+     "in-deg": 1.5063268808682981,
+     "out-deg": 0.07514961908298891,
+     "dist-PI": 1.7982254223354652,
+     "dist-PO": 0.8999668918374307
+    },
+    "indeg_trojan": 4.666666666666667,
+    "indeg_host": 2.6770501032088574,
+    "compound_trojan": 0.6666666865348816,
+    "compound_host": 0.29348844289779663,
+    "n_trojan": 9
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 18
+    },
+    "celltype_L1": 1.12980318069458,
+    "gap": {
+     "in-deg": 1.3490573349094488,
+     "out-deg": 0.023846808351677327,
+     "dist-PI": 1.1996218255744135,
+     "dist-PO": 0.12967620070296348
+    },
+    "indeg_trojan": 4.461538461538462,
+    "indeg_host": 2.67730429885489,
+    "compound_trojan": 0.6153846383094788,
+    "compound_host": 0.29359865188598633,
+    "n_trojan": 13
+   }
+  },
+  "s38584-T100": {
+   "shipped": {
+    "celltype_L1": 1.4384537935256958,
+    "gap": {
+     "in-deg": 0.32284480182848074,
+     "out-deg": 0.6752133939424066,
+     "dist-PI": 0.014368313273730938,
+     "dist-PO": 0.47836699403672117
+    },
+    "indeg_trojan": 2.111111111111111,
+    "indeg_host": 2.5549204387455586,
+    "compound_trojan": 0.0,
+    "compound_host": 0.286266028881073,
+    "n_trojan": 9
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 25
+    },
+    "celltype_L1": 1.129266381263733,
+    "gap": {
+     "in-deg": 0.9049934848988322,
+     "out-deg": 0.6747774589191111,
+     "dist-PI": 0.2528290984783511,
+     "dist-PO": 0.021635780092419492
+    },
+    "indeg_trojan": 3.8,
+    "indeg_host": 2.555212355212355,
+    "compound_trojan": 0.6000000238418579,
+    "compound_host": 0.28633204102516174,
+    "n_trojan": 5
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "nearest",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 12
+    },
+    "celltype_L1": 1.1289974451065063,
+    "gap": {
+     "in-deg": 0.9050077586783908,
+     "out-deg": 0.6751947293060624,
+     "dist-PI": 0.2529516134787954,
+     "dist-PO": 0.17435854222774272
+    },
+    "indeg_trojan": 3.8,
+    "indeg_host": 2.5552294144909626,
+    "compound_trojan": 0.6000000238418579,
+    "compound_host": 0.2864205241203308,
+    "n_trojan": 5
+   }
+  },
+  "s38584-T200": {
+   "shipped": {
+    "celltype_L1": 1.1636695861816406,
+    "gap": {
+     "in-deg": 0.5968540328567614,
+     "out-deg": 0.3527843577545363,
+     "dist-PI": 0.30176446480405167,
+     "dist-PO": 0.33644488127059774
+    },
+    "indeg_trojan": 1.7349397590361446,
+    "indeg_host": 2.5549204387455586,
+    "compound_trojan": 0.03614457696676254,
+    "compound_host": 0.286266028881073,
+    "n_trojan": 83
+   },
+   "GNN4HT": {
+    "variant": {
+     "order": "fanout",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 51
+    },
+    "celltype_L1": 0.9685475826263428,
+    "gap": {
+     "in-deg": 0.3734798087195719,
+     "out-deg": 0.3601691728751837,
+     "dist-PI": 0.9488398196704791,
+     "dist-PO": 0.49272772502382944
+    },
+    "indeg_trojan": 2.0425531914893615,
+    "indeg_host": 2.557354301572618,
+    "compound_trojan": 0.0,
+    "compound_host": 0.2853839099407196,
+    "n_trojan": 47
+   },
+   "TrojanSAINT": {
+    "variant": {
+     "order": "fanout",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 51
+    },
+    "celltype_L1": 1.0724995136260986,
+    "gap": {
+     "in-deg": 0.403752883696293,
+     "out-deg": 0.35511151036693206,
+     "dist-PI": 0.9914058534270914,
+     "dist-PO": 0.5443774491411074
+    },
+    "indeg_trojan": 2.0,
+    "indeg_host": 2.5568391866913123,
+    "compound_trojan": 0.02222222276031971,
+    "compound_host": 0.2849661111831665,
+    "n_trojan": 45
+   }
+  }
+ },
+ "complete": true,
+ "pooled": {
+  "shipped": {
+   "celltype_L1": 1.4363864830562048,
+   "gap": {
+    "in-deg": 0.30139293330572475,
+    "out-deg": 0.5210094920072336,
+    "dist-PI": 1.247055469064542,
+    "dist-PO": 0.8948314958453641
+   },
+   "indeg_trojan": 2.152676579333206,
+   "indeg_host": 2.4583116234493265,
+   "compound_trojan": 0.029502136366707937,
+   "compound_host": 0.2263467631169728
+  },
+  "GNN4HT": {
+   "celltype_L1": 1.1430150355611528,
+   "gap": {
+    "in-deg": 1.057982740148494,
+    "out-deg": 0.6170513614496046,
+    "dist-PI": 1.10184462105832,
+    "dist-PO": 0.40221732317102205
+   },
+   "indeg_trojan": 3.5873427636193598,
+   "indeg_host": 2.459123181332845,
+   "compound_trojan": 0.25534799162830624,
+   "compound_host": 0.2260525290455137
+  },
+  "TrojanSAINT": {
+   "celltype_L1": 1.0785606588636125,
+   "gap": {
+    "in-deg": 0.960454881995617,
+    "out-deg": 0.3432458461381472,
+    "dist-PI": 0.8707337268676781,
+    "dist-PO": 0.3201065607101209
+   },
+   "indeg_trojan": 3.46688425246029,
+   "indeg_host": 2.458912735026073,
+   "compound_trojan": 0.2662874877985035,
+   "compound_host": 0.2262504239167486
+  }
+ },
+ "reproduces_v14_diag": true
+}

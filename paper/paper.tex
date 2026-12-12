@@ -1,0 +1,920 @@
+%% DATE 2027 submission. IEEEtran conference, A4, 6 pages of body + 1 of refs.
+%% No page numbers, no author identification, no acknowledgements (double blind).
+%% Every number is re-derived from results/ by
+%% code/checks/paper_numbers.py; run it after any edit.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[a4paper, total={184mm,239mm}]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+%% float spacing: air between floats and text, paid for by the room on the last page
+\addtolength{\textfloatsep}{4pt}
+\addtolength{\floatsep}{3pt}
+\usepackage[hidelinks]{hyperref}
+
+\newif\ifanon
+\anontrue
+\ifanon
+  \hypersetup{pdfauthor={}, pdftitle={}, pdfsubject={}, pdfkeywords={},
+              pdfcreator={}, pdfproducer={}}
+\fi
+
+\newcommand{\lift}[1]{#1$\times$}
+\newcommand{\cmd}[1]{{\ttfamily\spaceskip=.5em plus .35em minus .12em #1}}
+
+\begin{document}
+
+\title{A Fingerprint Perturbation Attack on Learned Gate-Level Trojan Detectors}
+
+\author{}
+
+%% Double-blind leaves the author block empty, and IEEEtran still reserves
+%% its height. This reclaims that band; it changes no content.
+\IEEEaftertitletext{\vspace{-1.3\baselineskip}}
+\maketitle
+
+\begin{abstract}
+Learning-based gate-level hardware Trojan detectors report high accuracy on the
+Trust-Hub benchmark. We find that these detectors largely recognize how the
+benchmark netlists were built, not the Trojans themselves. In these netlists, the
+host circuit and the inserted Trojan were mapped to library cells separately. As a
+result, Trojan cells and host cells use different mixes of cell types. This
+difference is a fingerprint of how the netlist was built. When this fingerprint is
+removed by synthesizing the host and the Trojan together, the detectors lose
+accuracy, and the loss comes from cell type. We then turn this observation into an
+attack. It perturbs the fingerprint by re-synthesizing the Trojan together with at
+most one percent of the host cells. The result is formally equivalent to the
+original netlist. We reproduce two published detectors, GNN4HT and TrojanSAINT,
+close to their reported accuracy, and evaluate the attack under each detector's own
+protocol. The evaluation covers the Trust-Hub designs that the detectors are
+trained on and a second benchmark, TRIT-TC. The results show that the attack
+lowers the ROC AUC of GNN4HT from 0.967 to 0.477 on eleven Trust-Hub designs and
+from 0.961 to 0.381 on TRIT-TC. Moreover, TrojanSAINT relies less on cell
+type, so the same attack lowers its ROC AUC only from 0.908 to 0.752 on
+Trust-Hub.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hardware Trojan detection, gate-level netlist, technology mapping, benchmark
+bias, graph neural networks, evasion attack
+\end{IEEEkeywords}
+
+%% ===================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A hardware Trojan is a malicious modification of an integrated circuit. It stays
+dormant until a rare trigger condition activates it. Once triggered, it can leak
+secret data, corrupt a computation, or disable the chip. The escalating cost
+and complexity of IC development have led to a disaggregated global supply chain.
+An untrusted party in the design or fabrication supply chain can insert such a
+modification. The gate-level
+netlist is the last representation in which the owner can still read the logic
+directly.
+Detecting a Trojan in this netlist is therefore critical.
+
+Gate-level Trojan detection methods fall into two kinds. The first kind is
+deterministic. It treats detection as test generation. It searches for input
+patterns that drive rarely activated signals to their rare values many times, so
+that a hidden trigger is likely to fire. MERO~\cite{ref:mero} is one such method.
+The second kind is learning-based. It labels each gate from features of the gate
+itself: its cell type, its neighborhood in the netlist, and its testability.
+Hasegawa \emph{et~al.}~\cite{ref:hasegawa} use hand-crafted structural features.
+COTD~\cite{ref:cotd} uses controllability and observability~\cite{ref:scoap}, two
+standard testability measures. Other work combines structural and testability
+features with gradient boosting~\cite{ref:scoapstruct}. More recent
+learning-based methods use graph neural networks. GNN4TJ~\cite{ref:gnn4tj} works
+at register-transfer level, and TrojanSAINT~\cite{ref:trojansaint},
+GNN4HT~\cite{ref:gnn4ht}, NHTD-GL~\cite{ref:nhtdgl}, and FP-GNN~\cite{ref:fpgnn}
+work at gate level. These detectors report high accuracy on gate-level netlists.
+They also need no golden netlist (a trusted Trojan-free copy of the design).
+
+Learning-based detectors have also been attacked directly. Nozawa
+\emph{et~al.}~\cite{ref:nozawa} rewrite the Trojan gates into logically equivalent
+forms, guided by the detector's own output. This lowers the true-positive rate of
+a neural network that uses structural features by up to 30 percentage points on
+three RS232 designs. AttackGNN~\cite{ref:attackgnn} trains a
+reinforcement-learning agent that re-synthesizes the whole circuit with
+restricted sets of standard cells. The agent is rewarded by querying the target
+model. It drives TrojanSAINT's balanced accuracy below 0.5 on each of 16
+Trust-Hub designs. Neither attack, however, studied where a detector's
+success comes from: the Trojan itself, or the way the netlist was produced.
+
+In previous work, most detectors and attacks are evaluated on the netlists
+of the Trust-Hub~\cite{ref:trusthub} benchmark. We have observed that these
+netlists reveal how they were built. Their host circuits and their Trojans reached the cell library in
+separate synthesis runs, and the two runs left the two sets of cells with
+different mixes of cell types. This difference is a fingerprint of the benchmark's
+construction. Cell type therefore reflects the mapping, not Trojan membership, and
+a detector that reads the difference recognizes how the benchmark was built rather
+than the Trojan itself. Although earlier work has questioned Trust-Hub from
+other angles~\cite{ref:krieg,ref:seeker,ref:explain}, it never focused on this
+fingerprint.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A model-free measurement of the fingerprint. The Trojan and host cell-type
+  distributions in Trust-Hub differ by an $L_1$ distance of 0.9124 out of a
+  maximum of 2, and a classifier that sees only cell type finds Trojan cells in
+  host circuits it has never seen, at ROC AUC 0.744.
+\item A new attack is proposed that perturbs the fingerprint by re-mapping at
+  most one percent of the host.
+\item An evaluation of both detectors on two benchmarks, each attacked with its
+  own surrogate. GNN4HT falls to random guessing or worse, and TrojanSAINT is
+  significantly degraded. The gap between them follows how much each detector
+  relies on cell type.
+\end{enumerate}
+
+%% ===================================================================
+\section{Threat Model}
+\label{sec:threat}
+
+Our setting is that of prior evasion attacks on learned Trojan
+detectors~\cite{ref:nozawa,ref:attackgnn}, except that our attacker cannot
+query the owner's detector. We state the setting in four parts.
+
+\emph{Attacker's position.} The owner's detector is already trained and fixed,
+and the attacker cannot alter it. The attacker is the untrusted party in the
+supply chain. It holds the design as a synthesized gate-level netlist, after
+logic synthesis and before physical design. It inserts the Trojan into this
+netlist and returns the netlist to the owner.
+
+\emph{Attacker's abilities.} The attacker can edit the netlist freely and can
+run synthesis and equivalence-checking tools on it. The edit must not change the
+normal function of the design.
+
+\emph{Attacker's knowledge.} The benchmark that the detector is trained on and
+the detector's architecture are public, so the attacker can train its own copies
+of the detector. It cannot query the owner's detector.
+
+\emph{Attacker's goal.} The returned netlist must still contain the Trojan and
+pass the owner's two checks. The owner runs the detector and inspects the cells
+it flags, so the detector must not flag the Trojan cells. If the owner has a
+golden netlist, the owner also compares the two, and the comparison reports
+every cell that differs, so the edit must be small enough to pass as a routine
+engineering change. The two checks constrain the attacker differently: the
+comparison forces the edit to be small, and the detector forces the small edit
+to change the features the detector reads.
+
+%% ===================================================================
+\section{The Fingerprint of Separate Mapping}
+\label{sec:record}
+
+\subsection{Observation}
+\label{sec:motivation}
+The Trust-Hub netlists were not built in one piece. In each design,
+optimizing synthesis mapped the host circuit to standard cells, and it drew on the
+compound cells of the library, such as AOI and OAI cells. A compound cell combines
+several logic gates in one cell. The Trojan arrived afterwards and was mapped on
+its own, so it never saw those choices. The two mappings therefore used the
+library differently, and the Trojan cells and the host cells carry different mixes
+of cell types.
+
+\subsection{Experimental setup}
+\label{sec:setup}
+In order to verify our observation, we conduct the following experiments.
+Fig.~\ref{fig:expflow} shows the experimental flow. Step~1 measures the
+fingerprint without a learned model, before and after co-synthesis. Step~2
+reproduces two published detectors. Step~3 tests them on the co-synthesized
+netlists. Two terms are used from here on and are defined once: the netlist
+versions and the metrics.
+
+\emph{Netlists.} An \emph{original} netlist is a netlist as released by its
+benchmark, with its Trojan. A \emph{co-synthesized} netlist implements the same
+circuit, but its host and Trojan are mapped to cells together in one synthesis
+run.
+
+\emph{Metrics.} A detector gives each cell a Trojan score and flags the cells
+whose score exceeds a threshold. Trojan cells are rare, so a detector that labels
+every cell as host is right on most cells and accuracy says little. We use three
+metrics instead. ROC AUC is the probability that a random Trojan cell scores
+higher than a random host cell, so 0.5 means random guessing. For a random
+detector, average precision (AP) equals the base rate, the fraction of Trojan
+cells. We therefore report the AP lift. This is AP divided by the base rate, so
+\lift{1.0} is random. We also report the true-positive rate (TPR) at the threshold
+that a detector sets for itself. A pooled figure is the mean of per-design values,
+except where Table~\ref{tab:2x2} states otherwise.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.1mm,
+  flowbox/.style={draw, rounded corners=2pt, align=left, font=\footnotesize,
+               text width=66mm, inner sep=3.4pt},
+  io/.style={draw, rounded corners=6pt, align=center, font=\footnotesize,
+             text width=66mm, inner sep=3.4pt, fill=black!4},
+  ar/.style={-{Latex[length=2mm]}, thick}]
+\node[io] (in) {original Trust-Hub netlists, with their Trojan cell lists};
+\node[flowbox, below=of in] (s1) {\textbf{1}\; measure the fingerprint without a
+  model, before and after co-synthesis: the cell-type distributions of Trojan and
+  host cells, and a classifier that sees only cell type};
+\node[flowbox, below=of s1] (s2) {\textbf{2}\; reproduce GNN4HT and TrojanSAINT
+  and compare them with their published accuracy};
+\node[flowbox, below=of s2] (s3) {\textbf{3}\; test the detectors of Step~2 on
+  the co-synthesized netlists, with and without cell type};
+\node[io, below=of s3] (out) {the fingerprint, and how much of each detector
+  rests on it};
+\draw[ar] (in) -- (s1);
+\draw[ar] (s1) -- (s2);
+\draw[ar] (s2) -- (s3);
+\draw[ar] (s3) -- (out);
+\end{tikzpicture}
+\caption{The experiment that tests the observation. Co-synthesis removes the
+fingerprint without changing the function, so any accuracy lost in Step~3 was
+carried by the fingerprint.}
+\label{fig:expflow}
+\end{figure}
+
+\subsection{Fingerprint measurement}
+\label{sec:fingerprint}
+We first measure the fingerprint without a learned model. For each design,
+we sort the Trojan cells and the host cells by cell type and turn the counts into
+shares. Cell types are grouped by logic function: all NOR cells form one group,
+whatever their input count or drive strength. Table~\ref{tab:l1} compares the two
+distributions over fifteen Trust-Hub designs. Their $L_1$ distance is 0.9124,
+where 0 means identical and 2 means disjoint. Some groups differ sharply: MUX
+cells make up 0.60\% of the Trojan cells but 0.013\% of the host cells, so they
+are \lift{44.72} as frequent among Trojan cells as among host cells.
+
+This difference could have a functional cause: Trojans often contain
+comparators and counters, and such logic favors some cell types. Co-synthesis
+rules this cause out. It keeps every function unchanged, so a difference that
+comes from the logic would survive it. We co-synthesize the fifteen designs and
+prove each result equivalent to the original. The $L_1$ distance between the two
+distributions falls from 0.9124 to 0.5893, and all four groups in
+Table~\ref{tab:l1} reverse direction; MUX cells, for example, go from
+\lift{44.72} to \lift{0.35}. The function is unchanged, so the difference comes
+from the mapping.
+
+Next, we give a classifier nothing but cell type and set it to find Trojan cells
+in a circuit it has never seen.
+A gradient-boosted-tree classifier receives only a one-hot encoding of each cell's
+type. It uses one fixed configuration: 300 iterations, learning rate 0.1, $L_2$
+regularization 1.0, class-balanced weights, and seeds 1, 7, 42 and 123. It
+is trained on designs built on other host circuits, so it never sees the host
+circuit of the test design, yet it reaches ROC AUC 0.744. That figure is measured on a separate paired build of the
+benchmark, whose design set is not the fifteen of Table~\ref{tab:l1}. On EthernetMAC10GE, a sixth host family held out from
+training and from a different circuit origin, it reaches 0.876. This design has
+only 13 Trojan cells among 102{,}060 cells, a base rate of 0.0127\%. In an unseen
+circuit, cell type should say little about which cells belong to a Trojan. In the
+original netlists, it says a great deal.
+
+\begin{table}[t]
+\caption{Trojan and host cell-type shares in the original netlists (fifteen
+designs). Ratio is the Trojan share divided by the host share. All four groups
+reverse direction after co-synthesis.}
+\label{tab:l1}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrc}
+\toprule
+group & Trojan \% & host \% & ratio (original $\to$ co-syn.) \\
+\midrule
+MUX & 0.60 & 0.013 & \lift{44.72} $\to$ \lift{0.35} \\
+OR  & 3.22 & 0.95 & \lift{3.38} $\to$ \lift{0.73} \\
+NOR & 7.54 & 13.78 & \lift{0.55} $\to$ \lift{1.51} \\
+XOR & 1.01 & 3.05 & \lift{0.33} $\to$ \lift{2.28} \\
+\midrule
+\multicolumn{3}{l}{$L_1$ distance (maximum 2)} & 0.9124 $\to$ 0.5893 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Detector reproduction}
+\label{sec:repro}
+We now turn to the two published detectors. Our reproductions must match
+their published accuracy, so we compare them with the published results before
+using them, each under its own training protocol.
+The first, \textbf{GNN4HT}~\cite{ref:gnn4ht}, is a graph isomorphism network that describes
+each cell by a 95-dimensional vector, including its cell type. With its published
+hyper-parameters, its 21 designs, and its leave-one-design-out protocol (trained
+on all designs except the test design), our reproduction reaches a TPR of 0.8774
+and a true-negative rate (TNR) of 0.9967. The published
+values are 0.9428 and 0.9722, and our ROC AUC is 0.9678.
+The second, \textbf{TrojanSAINT}~\cite{ref:trojansaint}, is a GraphSAGE~\cite{ref:graphsage}
+model trained with GraphSAINT~\cite{ref:graphsaint} sampling. On the seventeen
+netlists released by its authors, with their labels, feature scaling, and
+leave-one-family-out protocol (which also removes the designs built on the same
+host circuit as the test design, its \emph{host family}), it reaches a balanced
+accuracy (the mean of TPR and TNR) of 0.8333, against the published 0.815. Their code uses Adam where their text states
+stochastic gradient descent, and it applies batch normalization that their text
+does not mention. We follow the code. In all later experiments,
+both detectors keep their own architectures, samplers, thresholds and protocols.
+
+\subsection{Detector dependence on the fingerprint}
+\label{sec:2x2}
+With these two detectors, we now measure how much of their accuracy the
+fingerprint carries. We use
+the original and co-synthesized netlists of the fifteen designs in
+Table~\ref{tab:l1}. Both
+versions implement the same logic, but only the original netlists were mapped in
+two separate runs. A detector that reads the Trojan's logic should therefore keep
+its accuracy on co-synthesized netlists. A detector that reads the fingerprint
+should lose it.
+
+For this test, both detectors receive the same 22 input features for each cell. Eighteen
+features are the cell-type groups of Table~\ref{tab:l1}. The other four describe
+structure: the in-degree and out-degree, plus two centrality measures for GNN4HT
+or the distances to the primary inputs and outputs for TrojanSAINT. Labeling the
+Trojan cells also needs care. In an
+original netlist, the benchmark states which cells belong to the Trojan. After
+co-synthesis, some cells implement Trojan logic and host logic at once. The
+\cmd{cone} label therefore marks every cell in the fan-in cone of a Trojan output.
+The conservative \cmd{core} label keeps only the cone cells that feed no host
+logic, and we use it unless stated otherwise.
+
+Table~\ref{tab:2x2} shows the results. Trained and tested on original netlists,
+GNN4HT reaches an AP lift of 23.44. With the cell-type features alone, it still
+reaches 22.69, or 96.8\% of that value. Tested on co-synthesized netlists, GNN4HT
+falls to 3.51, and TrojanSAINT falls from 11.64 to 6.33. The lower block of the
+table shows the cause. For GNN4HT, the cell-type features alone give 22.69 on
+original netlists but only 1.40 on co-synthesized ones, while the four structural
+features keep 9.37. Adding cell type to the structural features raises the AP lift
+on original netlists from 17.69 to 23.44. On co-synthesized netlists, it lowers
+the AP lift from 9.37 to 3.51. This indicates that cell type reflects how a
+netlist was mapped, not the Trojan. TrojanSAINT relies less on cell type: its
+structural features alone still reach an AP lift of 8.09 on co-synthesized
+netlists. This is why it loses only a factor of 1.84 in AP lift, against 6.67 for
+GNN4HT. The same difference appears again under attack.
+
+\begin{table}[t]
+\caption{Detectors trained on one netlist version and tested on either (fifteen
+designs, \cmd{core} label). AP lift is mean AP over mean base rate. Lower
+block: AP lift of detectors trained on original netlists, by input and test
+version.}
+\label{tab:2x2}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{GNN4HT} & \multicolumn{2}{c}{TrojanSAINT} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+train $\to$ test & AUC & AP lift & AUC & AP lift \\
+\midrule
+original $\to$ original & 0.9780 & 23.44 & 0.8034 & 11.64 \\
+original $\to$ co-syn.  & 0.7028 &  3.51 & 0.7576 &  6.33 \\
+co-syn.\ $\to$ co-syn.  & 0.8821 & 13.01 & 0.6795 &  3.24 \\
+co-syn.\ $\to$ original & 0.7939 &  7.52 & 0.7819 &  6.07 \\
+\midrule
+input / tested on       & original & co-syn. & original & co-syn. \\
+\midrule
+all 22 features         & 23.44 & 3.51 & 11.64 & 6.33 \\
+4 structural features   & 17.69 & 9.37 &  7.90 & 8.09 \\
+18 cell-type features   & 22.69 & 1.40 &  6.92 & 2.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ===================================================================
+\section{The Local Re-synthesis Attack}
+\label{sec:attack}
+
+The previous section showed that both detectors rely on the fingerprint,
+and that cell type carries it. An attacker can therefore work on the mapping
+rather than on the logic. Re-mapping
+the Trojan cells together with the host cells around them will remove the
+difference in cell type, and the detector loses the property it was reading.
+Based on the observation, we build our attack.
+
+We name the attack \emph{local re-synthesis}. Only a small \emph{region} of the
+netlist around the Trojan is re-mapped. The rest of the host stays the same. The
+re-mapped host cells are the edit that the golden-netlist comparison reports, so
+their number is defined as the attacker's cost.
+
+Fig.~\ref{fig:attackflow} shows how local re-synthesis builds one candidate
+netlist. Its inputs are the original netlist, the Trojan cell list, and a
+\emph{g-budget}, where the \emph{g-budget} is the number of host cells
+that may be re-mapped. The \emph{g-budget} is set to at most one percent of the host's
+combinational cells.
+
+Step~1 starts the \emph{region} with the Trojan's combinational cells. The Trojan's
+flip-flops are not considered, so the \emph{region} is a block of combinational logic.
+
+Step~2 adds one neighboring host cell to the \emph{region} and lowers the
+\emph{g-budget} by one. This step repeats until the \emph{g-budget} reaches
+zero. Flip-flops are skipped. The \emph{region} usually has more than one
+neighboring host cell, so a priority rule decides which one is added first. We use
+seven priority rules. Five of them are based on the relation between the host cell
+and the \emph{region}. They are: the nearest cell first; the cell that drives the
+\emph{region} first; the cell that the \emph{region} drives first; the cell that
+shares an input with the \emph{region} first; and the cell that keeps the
+\emph{region}'s boundary smallest first. The other two are based on the relation
+between the host cell and the Trojan. They are: the cell that reads the Trojan's outputs
+(payload side) first; and the cell that drives the Trojan's inputs (trigger
+side) first. When cells tie under a rule, or when no neighboring cell
+satisfies the rule, the cell that shares more inputs with the \emph{region} is
+taken first; if they still tie, the one that appears first in the netlist is
+taken. Each rule is used to produce one candidate netlist.
+
+Step~3 maps the \emph{region} with ABC~\cite{ref:abc} to a library of the host's own
+cell types. We build this library for each design from two
+sources. First, the library contains every cell type that appears in the host.
+Second, the logic function of each type comes from the Verilog cell models that
+Trust-Hub ships. Besides the library, the attacker also chooses how ABC runs.
+ABC can optimize the \emph{region} before mapping it, and we use three settings:
+no optimization, full logic optimization, or the \cmd{dch}
+command. The \cmd{dch} command lets the mapper choose among several equivalent
+forms of the logic. As a result, one cell can cover both Trojan and host logic,
+and the Trojan becomes harder to tell apart. Besides these three settings, the mapper
+can use either all of the host's cell types or only the most frequent ones,
+which gives two further options. Each combination is likewise used to produce one
+candidate netlist.
+
+The new \emph{region} is then checked for equivalence against the old one. A
+candidate that fails the check is discarded. Step~4 splices the proved
+\emph{region} back at the same boundary nets, so the whole netlist is equivalent
+to the original by construction.
+
+The candidate search runs the flow once for every combination of these
+choices and of four \emph{g-budget}s (0.25, 0.5, 0.75, and 1 percent of the
+host). Therefore, it gives up to 168 candidate netlists per design
+($4\times7\times3\times2$). The attacker will not query the owner's detector.
+Instead, a trained surrogate detector (seeds 5--7) is adopted to check
+candidate netlists. The candidate with the lowest surrogate ROC AUC is selected.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3mm and 4mm,
+  box/.style={draw, rounded corners=2pt, align=left, font=\footnotesize,
+              text width=66mm, inner sep=3.5pt},
+  io/.style={draw, rounded corners=6pt, align=center, font=\footnotesize,
+             text width=64mm, inner sep=3.5pt, fill=black!4},
+  dec/.style={draw, diamond, aspect=3, align=center, font=\footnotesize,
+              inner sep=0.5pt},
+  ar/.style={-{Latex[length=2mm]}, thick},
+  lab/.style={font=\scriptsize, inner sep=1.5pt, fill=white}]
+\node[io] (in) {original netlist, Trojan cell list, \emph{g-budget}};
+\node[box, below=of in] (s1) {\textbf{1}\; \emph{region} $=$ Trojan's combinational cells};
+\node[box, below=of s1] (s2) {\textbf{2}\; \emph{region} $\mathrel{+}=$ next host cell;\; \emph{g-budget} $\mathrel{-}=$ 1};
+\node[dec, below=of s2] (d2) {\emph{g-budget} $= 0$?};
+\node[box, below=of d2] (s3) {\textbf{3}\; map the \emph{region} using the host's cell types};
+\node[dec, below=of s3] (d4) {equivalence check passed?};
+\node[box, below=of d4] (s5) {\textbf{4}\; splice the \emph{region} back at its boundary nets};
+\node[io, below=of s5] (out) {one candidate netlist};
+\node[io, right=of d4, text width=13mm] (disc) {discard};
+\coordinate (r) at ($(s2.east)+(5mm,0)$);
+\draw[ar] (in) -- (s1);
+\draw[ar] (s1) -- (s2);
+\draw[ar] (s2) -- (d2);
+\draw[ar] (d2) -- node[lab, right] {yes} (s3);
+\draw[ar] (d2.east) -- node[lab, above] {no} (d2.east -| r) -- (r) -- (s2.east);
+\draw[ar] (s3) -- (d4);
+\draw[ar] (d4) -- node[lab, right] {yes} (s5);
+\draw[ar] (d4.east) -- node[lab, above] {no} (disc.west);
+\draw[ar] (s5) -- (out);
+\end{tikzpicture}
+\caption{The flow of local re-synthesis for one candidate netlist.}
+\label{fig:attackflow}
+\end{figure}
+
+%% ===================================================================
+\section{Attack Results}
+\label{sec:evaluation}
+
+The netlist selected for each design in the previous section is scored by
+the detector it targets, GNN4HT or TrojanSAINT, trained with seeds 0--4. We first report GNN4HT on Trust-Hub, then
+TrojanSAINT on Trust-Hub, then both detectors on the second benchmark, TRIT-TC.
+
+\subsection{GNN4HT on Trust-Hub}
+\label{sec:results}
+First, we report GNN4HT on every design of its published Trust-Hub set.
+Four EthernetMAC10GE designs are left out of training because their
+102{,}060-node graphs make training slow. Detectors trained on the
+remaining seventeen designs still score them at ROC AUC 0.94--0.98 on their
+original netlists.
+
+On the other hand, three designs cannot be scored. In \cmd{s35932-T300}
+and \cmd{s38417-T300}, the Trojan is a ring oscillator that drives no logic, and
+logic-preserving synthesis deletes it. In \cmd{s38584-T300}, the trigger does
+not reach the payload in the original netlist. After the attack, none of the
+three has a Trojan cell left to score. These are benchmark defects, of the kind
+Krieg~\cite{ref:krieg} documents, not attack failures.
+
+We sort the scored designs into three classes by their ROC AUC and AP lift
+after the attack, with thresholds fixed in advance. A design is
+\emph{defeated} if its ROC AUC falls below 0.5. It is \emph{substantially
+degraded} if its ROC AUC drops by at least 0.20 or its AP lift drops by at least
+a factor of four. Otherwise, it \emph{resists}.
+
+\begin{table}[t]
+\caption{GNN4HT under the attack, per Trust-Hub design
+(leave-one-design-out, \cmd{core} label).}
+\label{tab:attack}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrl}
+\toprule
+design & Trojan & host & \multicolumn{2}{c}{ROC AUC} & AP lift & class \\
+$\;$ & cells & \% & orig. & attack & orig.\,$\to$\,attack & \\
+\midrule
+\multicolumn{7}{l}{\emph{one-percent g-budget}}\\
+\cmd{s35932-T200}$^{\ast}$ & 6 & 0.49 & 0.883 & 0.059 & 220$\to$0.7 & defeated \\
+\cmd{s38584-T100}$^{\ast}$ & 5 & 0.48 & 0.919 & 0.217 & 134$\to$0.7 & defeated \\
+\cmd{s35932-T100}$^{\ast}$ & 13 & 0.24 & 1.000 & 0.357 & 347$\to$74 & defeated \\
+\cmd{s38417-T200}$^{\ast}$ & 9 & 0.24 & 0.995 & 0.377 & 307$\to$0.9 & defeated \\
+\cmd{EthMAC-T700}$^{\dagger}$ & 10 & 1.00 & 0.976 & 0.209 & 25$\to$1.7 & defeated \\
+\cmd{EthMAC-T730}$^{\dagger}$ & 7 & 1.00 & 0.977 & 0.437 & 23$\to$10 & defeated \\
+\cmd{EthMAC-T720}$^{\dagger}$ & 8 & 1.00 & 0.975 & 0.511 & 23$\to$17 & degraded \\
+\cmd{EthMAC-T710}$^{\dagger}$ & 9 & 1.00 & 0.939 & 0.615 & 23$\to$9.0 & degraded \\
+\cmd{s38584-T200}$^{\ast}$ & 47 & 0.98 & 1.000 & 0.752 & 79$\to$33 & degraded \\
+\cmd{s38417-T100}$^{\ast}$ & 8 & 0.74 & 1.000 & 0.850 & 419$\to$69 & degraded \\
+\cmd{s15850-T100}$^{\ast}$ & 25 & 0.97 & 0.970 & 0.868 & 36$\to$29 & resists \\
+\midrule
+pooled (11)               &  & 0.74 & 0.967 & \textbf{0.477} & 149$\to$22 & \\
+\midrule
+\multicolumn{7}{l}{\emph{RS232 small hosts (144 cells), five-percent g-budget}}\\
+\cmd{RS232}$^{\ddagger}$ ($\times$4) & & 4.8 & 1.000 & .65--.80 & & degraded \\
+\cmd{RS232}$^{\ddagger}$ ($\times$3) & & 3.5 & 0.99 & .90--.95 & & resists \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $\ast$ ISCAS-89, $\dagger$ Ethernet MAC,
+$\ddagger$ UART.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:attack} lists every design. For the eleven larger designs
+(all but the RS232 designs), the attack changes at most one percent of the host,
+and 0.74\% on average. GNN4HT's pooled ROC AUC falls from 0.967 to
+\textbf{0.477}, and its AP lift falls from \lift{149} to \lift{22}. Among them,
+six designs are defeated outright, and four more are substantially degraded.
+\cmd{s38417-T100} is only degraded at one percent, but we find it is
+\emph{defeated} at 1.5\% (ROC AUC 0.011, AP lift \lift{0.8}). Two checks rule
+out artifacts of the setup. First, the figure does not depend on how Trojan cells
+are labeled after the attack. The pooled ROC AUC is still at chance, 0.531, under
+the \cmd{cone} label defined in Section~\ref{sec:2x2}. Second, among its top
+candidates, being unable to query the evaluated detectors costs the attacker
+little. Without queries, its surrogates' pick scores 0.477 on those detectors.
+With queries, the best of its top four candidates would reach only 0.460.
+
+The seven RS232 hosts in the lower rows of Table~\ref{tab:attack} have only
+144 cells, so one percent buys a single cell, and we report them at a
+five-percent \emph{g-budget}. Four are degraded and three resist. Even a ten-percent \emph{g-budget} (14
+cells) does not defeat the three.
+
+In total, of GNN4HT's 21 training designs, 18 (86\%) are scored. On
+\textbf{14} of them, the attack is effective. Six are defeated and eight are
+substantially degraded. The attack is thus effective on \textbf{78\%} of the
+scored designs and on ten of the eleven larger designs. Notably,
+\cmd{s15850-T100}, the larger design that resists, needs no cell type to be
+detected. On its original netlist, a detector given only the four structural
+features reaches the same ROC AUC as the full detector. The attack changes cell
+type, so it has little to change there.
+
+\subsection{TrojanSAINT on Trust-Hub}
+\label{sec:ts}
+Next, we repeat the search with TrojanSAINT models and report TrojanSAINT
+on every Trust-Hub design it is trained on.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\columnwidth, height=4.9cm, xmin=0, xmax=1.06,
+  ymin=0.45, ymax=7.55, xlabel={ROC AUC}, xlabel style={font=\footnotesize},
+  xtick={0,0.2,0.4,0.6,0.8,1.0}, xticklabel style={font=\scriptsize},
+  ytick={7,6,5,4,3,2,1},
+  yticklabels={\texttt{\scriptsize s35932-T200},\texttt{\scriptsize s38584-T100},\texttt{\scriptsize s35932-T100},\texttt{\scriptsize s38417-T200},\texttt{\scriptsize s38584-T200},\texttt{\scriptsize s38417-T100},\texttt{\scriptsize s15850-T100}},
+  ytick style={draw=none}, axis y line*=left, axis x line*=bottom,
+  axis line style={draw=black}, clip=false]
+\draw[densely dashed, gray] (axis cs:0.5,0.45) -- (axis cs:0.5,7.55);
+% s35932-T200
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:0.883,7.17) -- (axis cs:0.059,7.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:0.883,7.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.059,7.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.824,6.83) -- (axis cs:0.865,6.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.824,6.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.865,6.83) {};
+% s38584-T100
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:0.919,6.17) -- (axis cs:0.217,6.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:0.919,6.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.217,6.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.900,5.83) -- (axis cs:0.293,5.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.900,5.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.293,5.83) {};
+% s35932-T100
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:1.000,5.17) -- (axis cs:0.357,5.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:1.000,5.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.357,5.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.983,4.83) -- (axis cs:0.666,4.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.983,4.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.666,4.83) {};
+% s38417-T200
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:0.995,4.17) -- (axis cs:0.377,4.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:0.995,4.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.377,4.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.986,3.83) -- (axis cs:0.906,3.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.986,3.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.906,3.83) {};
+% s38584-T200
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:1.000,3.17) -- (axis cs:0.752,3.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:1.000,3.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.752,3.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.695,2.83) -- (axis cs:0.632,2.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.695,2.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.632,2.83) {};
+% s38417-T100
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:1.000,2.17) -- (axis cs:0.850,2.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:1.000,2.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.850,2.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.974,1.83) -- (axis cs:0.968,1.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.974,1.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.968,1.83) {};
+% s15850-T100
+\draw[-{Latex[length=1.4mm]}, thick] (axis cs:0.970,1.17) -- (axis cs:0.868,1.17);
+\node[circle,draw=black,fill=white,inner sep=0.9pt] at (axis cs:0.970,1.17) {};
+\node[circle,fill=black,inner sep=1.1pt] at (axis cs:0.868,1.17) {};
+\draw[-{Latex[length=1.4mm]}, thick, gray!75!black](axis cs:0.997,0.83) -- (axis cs:0.932,0.83);
+\node[circle,draw=gray!75!black,fill=white,inner sep=0.9pt] at (axis cs:0.997,0.83) {};
+\node[circle,fill=gray!75!black,inner sep=1.1pt] at (axis cs:0.932,0.83) {};
+\end{axis}
+\end{tikzpicture}
+\caption{The one-percent attack on the seven s-series designs, original
+(open mark) $\to$ attacked (filled). Black: GNN4HT. Gray: TrojanSAINT.}
+\label{fig:perdesign}
+\end{figure}
+
+The attack is weaker against TrojanSAINT than against GNN4HT, but still
+substantial. TrojanSAINT's ROC AUC falls from 0.908 to 0.752 on the seven
+s-series designs, and its TPR at its own threshold falls from 0.70 to 0.42. On
+\cmd{s38584-T100} and four RS232 designs, it detects none of the Trojan cells. Fig.~\ref{fig:perdesign} shows the seven designs one by one. After the
+attack, GNN4HT is below chance on four of the seven. TrojanSAINT is below chance
+only on \cmd{s38584-T100}, and on \cmd{s35932-T200} its ROC AUC even rises.
+
+The gap between the two detectors is clear on the seven s-series designs:
+GNN4HT falls from 0.967 to 0.497, whereas TrojanSAINT falls from 0.908 to 0.752.
+The two attackers make the same change to the Trojan cells. Compound cells rise
+from 3.0\% to 25.5--26.6\% of them, close to the host's 22.6\%. The gap
+therefore comes from the detectors. Cell type alone carries 96.8\% of GNN4HT's
+AP lift on original netlists but only 59\% of TrojanSAINT's
+(Table~\ref{tab:2x2}), and the detector that relies less on cell type loses
+less.
+
+\subsection{Both detectors on TRIT-TC}
+\label{sec:trit}
+We then repeat the whole attack on a second benchmark, TRIT-TC~\cite{ref:trit}.
+Its Trojans were inserted by an automated framework, whereas the Trust-Hub
+Trojans were inserted by hand, and it adds ISCAS-85 as a fourth circuit origin.
+The construction differs in one step. TRIT-TC ships no cell models, so we
+established the logic function of each of its cell types by proving it against
+a published reference netlist of the same circuit. On TRIT-TC, both detectors
+use the leave-one-family-out protocol of Section~\ref{sec:repro}, since each
+TRIT-TC host carries several Trojan versions and leaving out one design would
+keep its siblings in training.
+
+\begin{table}[t]
+\caption{Both detectors under the attack, on both benchmarks
+(pooled over the designs in brackets).}
+\label{tab:matrix}
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcc}
+\toprule
+benchmark & GNN4HT (AUC) & TrojanSAINT (AUC; TPR) \\
+\midrule
+Trust-Hub & 0.967 $\to$ \textbf{0.477} (11) & 0.908 $\to$ 0.752; 0.70\,$\to$\,0.42 (7) \\
+TRIT-TC   & 0.961 $\to$ \textbf{0.381} (27) & 0.940 $\to$ 0.825; 0.81\,$\to$\,0.45 (27) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{GNN4HT under the attack, per TRIT-TC host
+(leave-one-family-out, \cmd{core} label).}
+\label{tab:trit}
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrcl}
+\toprule
+host & origin & $n$ & original $\to$ attack & class \\
+\midrule
+\cmd{s35932} & ISCAS-89 & 5  & 0.942 $\to$ \textbf{0.101} & defeated \\
+\cmd{c6288}  & ISCAS-85 & 3  & 1.000 $\to$ \textbf{0.130} & defeated \\
+\cmd{s15850} & ISCAS-89 & 9  & 0.977 $\to$ \textbf{0.215} & defeated \\
+\cmd{c5315}  & ISCAS-85 & 10 & 0.945 $\to$ 0.745 & resists \\
+\midrule
+pooled       &          & 27 & 0.961 $\to$ \textbf{0.381} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:matrix} collects both detectors on both benchmarks. On
+TRIT-TC, GNN4HT again falls below chance. Its ROC AUC drops from 0.961 to 0.381
+over 27 TRIT-TC designs, and its AP lift from \lift{273} to \lift{20}. Per host
+(Table~\ref{tab:trit}), three of the four TRIT-TC hosts are defeated outright,
+and they cover both of its circuit origins. TrojanSAINT is again degraded but not
+defeated. Its ROC AUC falls from 0.940 to 0.825, its TPR at its own threshold
+from 0.81 to 0.45, and its AP lift by a factor of four, from \lift{185} to
+\lift{45}.
+
+On both hosts that resist, \cmd{s15850} on Trust-Hub and \cmd{c5315} on TRIT-TC, a detector
+given only the four structural features finds the Trojan as well as the full
+detector. For \cmd{s15850}, we explained above that
+the attack changes cell type and therefore has little to change. This
+explanation fails on TRIT-TC, however. There, the structure-only detector
+matches the full detector on all four hosts, and the attack still defeats three
+of them. On TRIT-TC, therefore, this property does not predict resistance, and
+the attack's effect cannot be attributed to the change in cell type alone.
+
+\subsection{Controls}
+\label{sec:controls}
+Three controls rule out other causes of the results above. Each uses the same
+construction and the same leave-one-design-out GNN4HT detectors.
+
+\emph{Covariate shift.} This control separates the size of the edit from its
+location. On the seven s-series designs, we re-map the same number of host cells
+far from the Trojan and leave the Trojan unchanged. The ROC AUC stays at
+0.966, against 0.967 on the original netlists and 0.497 under the attack, so an
+ordinary engineering change does not trip the detector and the drop is specific
+to the region that contains the Trojan.
+
+\emph{Camouflage.} Re-mapping only the Trojan, with no host cell changed, leaves
+the detector at ROC AUC 0.741 on the same designs, against 0.497 for the attack.
+The Trojan re-map alone therefore does not evade the detector, and the re-mapped
+host cells bring these designs to chance. On two designs, however, camouflage alone
+already falls below chance, to 0.402 on \cmd{s35932-T100} and 0.443 on
+\cmd{s38584-T100}. The attack lowers them further, to 0.357 and 0.217.
+
+\emph{Function.} Every region is proved equivalent before splicing and the
+splice leaves all other cells unchanged, so the whole netlist is equivalent
+by construction. An independent whole-netlist proof also completes for six of the
+seven s-series designs, with 10{,}806--33{,}577 equivalence points (matched signal
+pairs). It returns no verdict for the seventh, \cmd{s38584-T200}, and the four
+102{,}060-cell Ethernet designs, and leaves one point of about 1{,}190 unproved on
+three of the seven RS232 designs. The regions of all eight are proved, so their
+equivalence rests on the argument above.
+
+%% ===================================================================
+\section{Implications for Defenders}
+\label{sec:defend}
+
+Given these results, a defender cannot rely on the learned detectors alone,
+because the attack changes the inputs they read. Two observations point to
+better defenses. First, structural features transfer across co-synthesis
+(Table~\ref{tab:2x2}), so a detector that reads structure keeps its accuracy
+where a detector that reads cell type loses it. Second, the attack is not
+invisible. Its change is small, at most one percent of the host cells, but it
+is local, so a comparison with a golden netlist locates it. When the library
+has no compound cells, the attack can also raise the cell count, by up to
+$+1.24\%$ on TRIT-TC against $+0.20\%$ on Trust-Hub. The most reliable defense
+is therefore a golden-netlist comparison. It catches an edit as small as a
+routine engineering change, and a detector that reads structure supports it.
+
+%% ===================================================================
+\section{Limitations}
+\label{sec:limits}
+
+Our results have five limitations, on attacker strength, scale, attacker
+knowledge, timing, and labels.
+
+\emph{Attacker strength.} Our TrojanSAINT result assumes a one-percent
+\emph{g-budget} and no queries to the evaluated model. An attacker under
+neither constraint drives it further, as AttackGNN~\cite{ref:attackgnn} reports.
+Our figures therefore describe a constrained attacker, not a limit on how far
+TrojanSAINT can be driven. They also do not show that one construction is optimal against every detector,
+since an attacker would model the detector it faces.
+
+\emph{Scale and origins.} The attack covers four circuit origins: ISCAS-89, a
+UART, EthernetMAC10GE (whose host has 80{,}226 combinational cells), and ISCAS-85
+on TRIT-TC. No industrial design is measured, and the one-percent
+\emph{g-budget} is untested on hosts larger than EthernetMAC10GE.
+
+\emph{Attacker knowledge.} The surrogates share the evaluated detector's
+architecture, hyper-parameters and training designs, and differ only in the random
+seed. This is realistic for a published detector trained on a public benchmark,
+but an attacker who knows less may achieve less.
+
+\emph{Timing.} Formal equivalence establishes function, not timing. The libraries
+of these benchmarks contain area and function but no timing data, so static timing
+analysis is not possible. We instead measure logic depth, the number of cell
+levels on a combinational path, in the original and the attacked netlists. The
+two contain the same dormant Trojan and are the same outside the
+\emph{region}, so any change in depth comes from the re-mapping. On all eighteen Trust-Hub designs, the longest path is unchanged or
+shorter, and the worst single endpoint grows by $+2$ levels. On the 27
+TRIT-TC designs it grows by one level on average and at most four. Unchanged
+depth rules out large increases in path length, but it does not prove that timing
+constraints are met. That proof would require the vendor library.
+
+\emph{Labels.} After the attack, some cells implement both Trojan and
+host logic, so Trojan membership is a convention. The conservative \cmd{core}
+label leaves few positive cells, so a design's score varies across seeds.
+Every attack figure is therefore a mean over five seeds, and the Trust-Hub headline is
+repeated under the \cmd{cone} label.
+
+%% ===================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Learned gate-level Trojan detectors report high accuracy on Trust-Hub, but
+much of it reflects the separate technology mapping of host and Trojan. Removing
+this fingerprint by co-synthesis lowers GNN4HT's AP lift from 23.4 to 3.5, and
+ablations trace the loss to cell type.
+
+Based on this observation, we proposed local re-synthesis, an attack that perturbs
+the fingerprint while re-mapping at most one percent of the host. Experimental
+results show that, under each detector's own protocol and over its entire
+Trust-Hub training corpus, it defeats GNN4HT on six of the eleven larger designs
+and degrades four more; with a
+five-percent \emph{g-budget} for the seven 144-cell RS232 hosts, it affects 14 of the 18
+scored designs. Function is formally preserved, the longest logic path becomes
+longer on none of the Trust-Hub designs, and the attack works unchanged on a
+second benchmark built by a different insertion tool. TrojanSAINT is also
+significantly degraded on both benchmarks, but less than GNN4HT, since it relies
+less on cell type.
+
+For the defender, the answer is not a better classifier but the golden
+netlist, checked closely enough to catch a one-percent change.
+
+%% ===================================================================
+%% DATE: references alone on the seventh page
+\newpage
+\begin{thebibliography}{99}
+\footnotesize
+\IEEEtriggeratref{11}
+
+\bibitem{ref:mero} R.~S.~Chakraborty \emph{et al.}, ``MERO: A statistical
+approach for hardware Trojan detection,'' in \emph{Proc. CHES}, 2009, pp.~396--410.
+
+\bibitem{ref:hasegawa} K.~Hasegawa, M.~Yanagisawa, and N.~Togawa,
+``Trojan-feature extraction at gate-level netlists and its application to
+hardware-Trojan detection using random forest classifier,'' in \emph{Proc. IEEE
+ISCAS}, 2017.
+
+\bibitem{ref:cotd} H.~Salmani, ``COTD: Reference-free hardware Trojan detection
+and recovery based on controllability and observability in gate-level netlist,''
+\emph{IEEE Trans. Inf. Forensics Security}, vol.~12, no.~2, pp.~338--350, 2017.
+
+\bibitem{ref:scoap} L.~H.~Goldstein and E.~L.~Thigpen, ``SCOAP: Sandia
+controllability/observability analysis program,'' in \emph{Proc. DAC}, 1980.
+
+\bibitem{ref:scoapstruct} R.~Sharma, G.~K.~Sharma, M.~Pattanaik, and
+V.~S.~S.~Prashant, ``Structural and SCOAP features based approach for hardware
+Trojan detection using SHAP and light gradient boosting model,'' \emph{J.
+Electron. Test.}, vol.~39, pp.~465--485, 2023.
+
+\bibitem{ref:gnn4tj} R.~Yasaei, S.~Yu, and M.~A.~Al~Faruque, ``GNN4TJ: Graph
+neural networks for hardware Trojan detection at register transfer level,'' in
+\emph{Proc. DATE}, 2021.
+
+\bibitem{ref:trojansaint} H.~Lashen, L.~Alrahis, J.~Knechtel, and O.~Sinanoglu,
+``TrojanSAINT: Gate-level netlist sampling-based inductive learning for hardware
+Trojan detection,'' in \emph{Proc. IEEE ISCAS}, 2023.
+
+\bibitem{ref:gnn4ht} L.~Chen \emph{et al.}, ``GNN4HT: A two-stage GNN-based
+approach for hardware Trojan multifunctional classification,'' \emph{IEEE Trans.
+Comput.-Aided Design Integr. Circuits Syst.}, 2025.
+
+\bibitem{ref:nhtdgl} K.~Hasegawa, K.~Yamashita, S.~Hidano, K.~Fukushima,
+K.~Hashimoto, and N.~Togawa, ``Node-wise hardware Trojan detection based on
+graph learning,'' \emph{IEEE Trans. Comput.}, 2025.
+
+\bibitem{ref:fpgnn} A.~J.~Tiempo and Y.-J.~Jeong, ``FP-GNN: A graph neural
+network for hardware Trojan detection in gate-level netlist,'' \emph{IEICE Trans.
+Inf. Syst.}, vol.~E108-D, no.~3, p.~295, 2025.
+
+\bibitem{ref:nozawa} K.~Nozawa, K.~Hasegawa, S.~Hidano, S.~Kiyomoto,
+K.~Hashimoto, and N.~Togawa, ``Generating adversarial examples for
+hardware-Trojan detection at gate-level netlists,'' \emph{J. Inf. Process.},
+vol.~29, pp.~236--246, 2021.
+
+\bibitem{ref:attackgnn} V.~Gohil, S.~Patnaik, D.~Kalathil, and J.~Rajendran,
+``AttackGNN: Red-teaming GNNs in hardware security using reinforcement
+learning,'' in \emph{Proc. USENIX Security Symp.}, 2024.
+
+\bibitem{ref:trusthub} H.~Salmani, M.~Tehranipoor, and R.~Karri, ``On design
+vulnerability analysis and trust benchmarks development,'' in \emph{Proc. IEEE
+ICCD}, 2013.
+
+\bibitem{ref:krieg} C.~Krieg, ``Reflections on trusting TrustHUB,'' in
+\emph{Proc. IEEE/ACM ICCAD}, 2023.
+
+\bibitem{ref:seeker} A.~Sarihi, A.~Patooghy, A.-H.~A.~Badawy, and P.~Jamieson,
+``The seeker's dilemma: Realistic formulation and benchmarking for hardware
+Trojan detection,'' \emph{arXiv:2402.17918}, 2024.
+
+\bibitem{ref:explain} J.~Whitten, F.~Wolff, and C.~Papachristou, ``Explainability
+methods for hardware Trojan detection: A systematic comparison,'' \emph{J.
+Electron. Test.}, vol.~42, pp.~447--467, 2026.
+
+\bibitem{ref:graphsage} W.~L.~Hamilton, R.~Ying, and J.~Leskovec, ``Inductive
+representation learning on large graphs,'' in \emph{Proc. NeurIPS}, 2017.
+
+\bibitem{ref:graphsaint} H.~Zeng \emph{et al.}, ``GraphSAINT: Graph sampling
+based inductive learning method,'' in \emph{Proc. ICLR}, 2020.
+
+\bibitem{ref:abc} R.~Brayton and A.~Mishchenko, ``ABC: An academic
+industrial-strength verification tool,'' in \emph{Proc. CAV}, 2010.
+
+\bibitem{ref:trit} J.~Cruz, Y.~Huang, P.~Mishra, and S.~Bhunia, ``An automated
+configurable Trojan insertion framework for dynamic trust benchmarks,'' in
+\emph{Proc. DATE}, 2018, pp.~1598--1603.
+
+\end{thebibliography}
+
+\end{document}

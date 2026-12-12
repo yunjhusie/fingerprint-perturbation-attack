@@ -1,0 +1,3 @@
+# IEEEtran.cls is the IEEE conference class file, supplied by IEEE rather than
+# written here; mark it vendored so the language summary reflects this work.
+paper/IEEEtran.cls linguist-vendored

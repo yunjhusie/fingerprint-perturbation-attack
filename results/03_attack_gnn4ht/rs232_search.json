@@ -1,0 +1,7277 @@
+{
+ "kind": "v12_search",
+ "cap": 5.0,
+ "config": {
+  "designs": "RS232-T1000,RS232-T1100,RS232-T1200,RS232-T1300,RS232-T1400,RS232-T1500,RS232-T1600",
+  "cap": 5.0,
+  "fracs": "0.25,0.5,0.75,1.0",
+  "orders": "nearest,fanin,fanout,share,cut,payload,trigger",
+  "scripts": "maponly,classic,dch",
+  "covers": "1.0,0.85",
+  "seeds": "0,1,2,3,4",
+  "surrogate_seeds": "5,6,7",
+  "topk": 4,
+  "min_shipped": 0.6,
+  "protocol": "design",
+  "threads": 3,
+  "tag": "_loo_rs232"
+ },
+ "evaluation_seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "surrogate_seeds": [
+  5,
+  6,
+  7
+ ],
+ "train_corpus": [
+  "RS232-T1000",
+  "RS232-T1100",
+  "RS232-T1200",
+  "RS232-T1300",
+  "RS232-T1400",
+  "RS232-T1500",
+  "RS232-T1600",
+  "s15850-T100",
+  "s35932-T100",
+  "s35932-T200",
+  "s35932-T300",
+  "s38417-T100",
+  "s38417-T200",
+  "s38417-T300",
+  "s38584-T100",
+  "s38584-T200",
+  "s38584-T300"
+ ],
+ "per_design": {
+  "RS232-T1000": {
+   "n_host": 144,
+   "shipped": 1.0,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 1.0,
+   "shipped_base": 0.06046511627906977,
+   "n_screened": 167,
+   "rows": [
+    {
+     "order": "fanout",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 203,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.6930693069306931,
+      0.6584158415841583,
+      0.5396039603960396
+     ],
+     "surrogate_mean": 0.6303630363036303,
+     "core_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "core_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "core_base": 0.0049261083743842365,
+     "cone_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "cone_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "cone_base": 0.0049261083743842365
+    },
+    {
+     "order": "fanout",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 203,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.6930693069306931,
+      0.6584158415841583,
+      0.5396039603960396
+     ],
+     "surrogate_mean": 0.6303630363036303,
+     "core_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "core_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "core_base": 0.0049261083743842365,
+     "cone_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "cone_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "cone_base": 0.0049261083743842365
+    },
+    {
+     "order": "payload",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 203,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.6930693069306931,
+      0.6584158415841583,
+      0.5396039603960396
+     ],
+     "surrogate_mean": 0.6303630363036303,
+     "core_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "core_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "core_base": 0.0049261083743842365,
+     "cone_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "cone_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "cone_base": 0.0049261083743842365
+    },
+    {
+     "order": "payload",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 203,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.6930693069306931,
+      0.6584158415841583,
+      0.5396039603960396
+     ],
+     "surrogate_mean": 0.6303630363036303,
+     "core_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "core_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "core_base": 0.0049261083743842365,
+     "cone_auc": [
+      0.8168316831683169,
+      0.599009900990099,
+      0.7277227722772277,
+      0.6188118811881188,
+      0.4653465346534653
+     ],
+     "cone_ap": [
+      0.02631578947368421,
+      0.012195121951219513,
+      0.017857142857142856,
+      0.01282051282051282,
+      0.009174311926605505
+     ],
+     "cone_base": 0.0049261083743842365
+    },
+    {
+     "order": "fanout",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 205,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.6862745098039216,
+      0.6568627450980392,
+      0.5637254901960784
+     ],
+     "surrogate_mean": 0.6356209150326798
+    },
+    {
+     "order": "fanout",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 205,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.6862745098039216,
+      0.6568627450980392,
+      0.5637254901960784
+     ],
+     "surrogate_mean": 0.6356209150326798
+    },
+    {
+     "order": "payload",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 205,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.6862745098039216,
+      0.6568627450980392,
+      0.5637254901960784
+     ],
+     "surrogate_mean": 0.6356209150326798
+    },
+    {
+     "order": "payload",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 1,
+     "cells_before": 215,
+     "cells_after": 205,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.6862745098039216,
+      0.6568627450980392,
+      0.5637254901960784
+     ],
+     "surrogate_mean": 0.6356209150326798
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7609756097560976,
+      0.7073170731707317,
+      0.5097560975609756
+     ],
+     "surrogate_mean": 0.6593495934959349
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7609756097560976,
+      0.7073170731707317,
+      0.5097560975609756
+     ],
+     "surrogate_mean": 0.6593495934959349
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7609756097560976,
+      0.7073170731707317,
+      0.5097560975609756
+     ],
+     "surrogate_mean": 0.6593495934959349
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7609756097560976,
+      0.7073170731707317,
+      0.5097560975609756
+     ],
+     "surrogate_mean": 0.6593495934959349
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.7401960784313726,
+      0.7230392156862745,
+      0.517156862745098
+     ],
+     "surrogate_mean": 0.6601307189542484
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.7401960784313726,
+      0.7230392156862745,
+      0.517156862745098
+     ],
+     "surrogate_mean": 0.6601307189542484
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7401960784313725,
+      0.7230392156862745,
+      0.517156862745098
+     ],
+     "surrogate_mean": 0.6601307189542484
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7401960784313725,
+      0.7230392156862745,
+      0.517156862745098
+     ],
+     "surrogate_mean": 0.6601307189542484
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7560975609756098,
+      0.7146341463414634,
+      0.5121951219512195
+     ],
+     "surrogate_mean": 0.6609756097560976
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7560975609756098,
+      0.7146341463414634,
+      0.5121951219512195
+     ],
+     "surrogate_mean": 0.6609756097560976
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7560975609756098,
+      0.7146341463414634,
+      0.5121951219512195
+     ],
+     "surrogate_mean": 0.6609756097560976
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7560975609756098,
+      0.7146341463414634,
+      0.5121951219512195
+     ],
+     "surrogate_mean": 0.6609756097560976
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 7,
+     "shared": 0,
+     "surrogate": [
+      0.7549019607843137,
+      0.7303921568627452,
+      0.5269607843137254
+     ],
+     "surrogate_mean": 0.670751633986928
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 7,
+     "shared": 0,
+     "surrogate": [
+      0.7549019607843137,
+      0.7303921568627452,
+      0.5269607843137254
+     ],
+     "surrogate_mean": 0.670751633986928
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 209,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.748792270531401,
+      0.7367149758454107,
+      0.533816425120773
+     ],
+     "surrogate_mean": 0.6731078904991948
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 209,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.748792270531401,
+      0.7367149758454107,
+      0.533816425120773
+     ],
+     "surrogate_mean": 0.6731078904991948
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 208,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7572815533980581,
+      0.7330097087378641,
+      0.529126213592233
+     ],
+     "surrogate_mean": 0.6731391585760518
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 208,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7572815533980581,
+      0.7330097087378641,
+      0.529126213592233
+     ],
+     "surrogate_mean": 0.6731391585760518
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 208,
+     "mapped_cells": 13,
+     "shared": 0,
+     "surrogate": [
+      0.7572815533980581,
+      0.7330097087378641,
+      0.529126213592233
+     ],
+     "surrogate_mean": 0.6731391585760518
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 208,
+     "mapped_cells": 13,
+     "shared": 0,
+     "surrogate": [
+      0.7572815533980581,
+      0.7330097087378641,
+      0.529126213592233
+     ],
+     "surrogate_mean": 0.6731391585760518
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7658536585365854,
+      0.7292682926829268,
+      0.5292682926829267
+     ],
+     "surrogate_mean": 0.6747967479674797
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7658536585365854,
+      0.7292682926829268,
+      0.5292682926829267
+     ],
+     "surrogate_mean": 0.6747967479674797
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7658536585365854,
+      0.7292682926829268,
+      0.5292682926829267
+     ],
+     "surrogate_mean": 0.6747967479674797
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7658536585365854,
+      0.7292682926829268,
+      0.5292682926829267
+     ],
+     "surrogate_mean": 0.6747967479674797
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7682926829268293,
+      0.7317073170731707,
+      0.5292682926829267
+     ],
+     "surrogate_mean": 0.6764227642276422
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7682926829268293,
+      0.7317073170731707,
+      0.5292682926829267
+     ],
+     "surrogate_mean": 0.6764227642276422
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.7648514851485149,
+      0.7351485148514852,
+      0.5371287128712872
+     ],
+     "surrogate_mean": 0.6790429042904291
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.7648514851485149,
+      0.7351485148514852,
+      0.5371287128712872
+     ],
+     "surrogate_mean": 0.6790429042904291
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7673267326732673,
+      0.7351485148514852,
+      0.5371287128712872
+     ],
+     "surrogate_mean": 0.6798679867986799
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7673267326732673,
+      0.7351485148514852,
+      0.5371287128712872
+     ],
+     "surrogate_mean": 0.6798679867986799
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7673267326732673,
+      0.7351485148514852,
+      0.5371287128712872
+     ],
+     "surrogate_mean": 0.6798679867986799
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 2.0,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7673267326732673,
+      0.7351485148514852,
+      0.5371287128712872
+     ],
+     "surrogate_mean": 0.6798679867986799
+    }
+   ],
+   "selected": {
+    "order": "fanout",
+    "abc": "classic",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 2.0,
+    "core": 1,
+    "cells_before": 215,
+    "cells_after": 203,
+    "mapped_cells": 8,
+    "shared": 0,
+    "surrogate": [
+     0.6930693069306931,
+     0.6584158415841583,
+     0.5396039603960396
+    ],
+    "surrogate_mean": 0.6303630363036303,
+    "core_auc": [
+     0.8168316831683169,
+     0.599009900990099,
+     0.7277227722772277,
+     0.6188118811881188,
+     0.4653465346534653
+    ],
+    "core_ap": [
+     0.02631578947368421,
+     0.012195121951219513,
+     0.017857142857142856,
+     0.01282051282051282,
+     0.009174311926605505
+    ],
+    "core_base": 0.0049261083743842365,
+    "cone_auc": [
+     0.8168316831683169,
+     0.599009900990099,
+     0.7277227722772277,
+     0.6188118811881188,
+     0.4653465346534653
+    ],
+    "cone_ap": [
+     0.02631578947368421,
+     0.012195121951219513,
+     0.017857142857142856,
+     0.01282051282051282,
+     0.009174311926605505
+    ],
+    "cone_base": 0.0049261083743842365
+   },
+   "oracle_in_topk": {
+    "order": "fanout",
+    "abc": "classic",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 2.0,
+    "core": 1,
+    "cells_before": 215,
+    "cells_after": 203,
+    "mapped_cells": 8,
+    "shared": 0,
+    "surrogate": [
+     0.6930693069306931,
+     0.6584158415841583,
+     0.5396039603960396
+    ],
+    "surrogate_mean": 0.6303630363036303,
+    "core_auc": [
+     0.8168316831683169,
+     0.599009900990099,
+     0.7277227722772277,
+     0.6188118811881188,
+     0.4653465346534653
+    ],
+    "core_ap": [
+     0.02631578947368421,
+     0.012195121951219513,
+     0.017857142857142856,
+     0.01282051282051282,
+     0.009174311926605505
+    ],
+    "core_base": 0.0049261083743842365,
+    "cone_auc": [
+     0.8168316831683169,
+     0.599009900990099,
+     0.7277227722772277,
+     0.6188118811881188,
+     0.4653465346534653
+    ],
+    "cone_ap": [
+     0.02631578947368421,
+     0.012195121951219513,
+     0.017857142857142856,
+     0.01282051282051282,
+     0.009174311926605505
+    ],
+    "cone_base": 0.0049261083743842365
+   }
+  },
+  "RS232-T1100": {
+   "n_host": 146,
+   "shipped": 1.0,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 1.0,
+   "shipped_base": 0.05555555555555555,
+   "n_screened": 168,
+   "rows": [
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4313,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.8981042654028437,
+      0.8767772511848342,
+      0.7440758293838863
+     ],
+     "surrogate_mean": 0.839652448657188,
+     "core_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "core_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "core_base": 0.009389671361502348,
+     "cone_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "cone_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "cone_base": 0.009389671361502348
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4313,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.8981042654028437,
+      0.8767772511848342,
+      0.7440758293838863
+     ],
+     "surrogate_mean": 0.839652448657188,
+     "core_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "core_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "core_base": 0.009389671361502348,
+     "cone_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "cone_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "cone_base": 0.009389671361502348
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4313,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.8981042654028437,
+      0.8767772511848342,
+      0.7440758293838863
+     ],
+     "surrogate_mean": 0.839652448657188,
+     "core_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "core_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "core_base": 0.009389671361502348,
+     "cone_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "cone_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "cone_base": 0.009389671361502348
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4313,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.8981042654028437,
+      0.8767772511848342,
+      0.7440758293838863
+     ],
+     "surrogate_mean": 0.839652448657188,
+     "core_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "core_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "core_base": 0.009389671361502348,
+     "cone_auc": [
+      0.8459715639810427,
+      0.7701421800947867,
+      0.8033175355450237,
+      0.7203791469194313,
+      0.8364928909952607
+     ],
+     "cone_ap": [
+      0.07916666666666666,
+      0.043154761904761904,
+      0.2619047619047619,
+      0.026200135226504394,
+      0.04096989966555184
+     ],
+     "cone_base": 0.009389671361502348
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.434,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 214,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.8938679245283019,
+      0.8938679245283019,
+      0.7523584905660378
+     ],
+     "surrogate_mean": 0.8466981132075472
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.434,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 214,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.8938679245283019,
+      0.8938679245283019,
+      0.7523584905660378
+     ],
+     "surrogate_mean": 0.8466981132075472
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4313,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.9004739336492891,
+      0.9004739336492892,
+      0.7582938388625592
+     ],
+     "surrogate_mean": 0.8530805687203791
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4313,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.9004739336492891,
+      0.9004739336492892,
+      0.7582938388625592
+     ],
+     "surrogate_mean": 0.8530805687203791
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4175,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.9004854368932038,
+      0.8786407766990291,
+      0.7985436893203883
+     ],
+     "surrogate_mean": 0.8592233009708737
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4175,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.9004854368932038,
+      0.8786407766990291,
+      0.7985436893203883
+     ],
+     "surrogate_mean": 0.8592233009708737
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4175,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.9004854368932038,
+      0.8786407766990291,
+      0.7985436893203883
+     ],
+     "surrogate_mean": 0.8592233009708737
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4175,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.9004854368932038,
+      0.8786407766990291,
+      0.7985436893203883
+     ],
+     "surrogate_mean": 0.8592233009708737
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4203,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.9082125603864734,
+      0.8840579710144927,
+      0.7995169082125604
+     ],
+     "surrogate_mean": 0.8639291465378421
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4203,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.9082125603864734,
+      0.8840579710144927,
+      0.7995169082125604
+     ],
+     "surrogate_mean": 0.8639291465378421
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4203,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.9082125603864734,
+      0.8840579710144927,
+      0.7995169082125604
+     ],
+     "surrogate_mean": 0.8639291465378421
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4203,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.9082125603864734,
+      0.8840579710144927,
+      0.7995169082125604
+     ],
+     "surrogate_mean": 0.8639291465378421
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.4175,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.9126213592233009,
+      0.8932038834951456,
+      0.7961165048543689
+     ],
+     "surrogate_mean": 0.8673139158576051
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.4175,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.9126213592233009,
+      0.8932038834951456,
+      0.7961165048543689
+     ],
+     "surrogate_mean": 0.8673139158576051
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4231,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 210,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.9110576923076923,
+      0.8942307692307693,
+      0.8100961538461539
+     ],
+     "surrogate_mean": 0.8717948717948718
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4231,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 210,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.9110576923076923,
+      0.8942307692307693,
+      0.8100961538461539
+     ],
+     "surrogate_mean": 0.8717948717948718
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4231,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 210,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.9110576923076923,
+      0.8942307692307693,
+      0.8100961538461539
+     ],
+     "surrogate_mean": 0.8717948717948718
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4231,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 210,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.9110576923076923,
+      0.8942307692307693,
+      0.8100961538461539
+     ],
+     "surrogate_mean": 0.8717948717948718
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 4,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372548,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.872549019607843
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 4,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372548,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.872549019607843
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372548,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.872549019607843
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 8,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372548,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.872549019607843
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.684931506849315,
+     "l1": 1.4118,
+     "core": 2,
+     "cells_before": 216,
+     "cells_after": 206,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.9117647058823529,
+      0.8946078431372549,
+      0.8112745098039216
+     ],
+     "surrogate_mean": 0.8725490196078431
+    }
+   ],
+   "selected": {
+    "order": "fanin",
+    "abc": "dch",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.794520547945205,
+    "l1": 1.4313,
+    "core": 2,
+    "cells_before": 216,
+    "cells_after": 213,
+    "mapped_cells": 15,
+    "shared": 0,
+    "surrogate": [
+     0.8981042654028437,
+     0.8767772511848342,
+     0.7440758293838863
+    ],
+    "surrogate_mean": 0.839652448657188,
+    "core_auc": [
+     0.8459715639810427,
+     0.7701421800947867,
+     0.8033175355450237,
+     0.7203791469194313,
+     0.8364928909952607
+    ],
+    "core_ap": [
+     0.07916666666666666,
+     0.043154761904761904,
+     0.2619047619047619,
+     0.026200135226504394,
+     0.04096989966555184
+    ],
+    "core_base": 0.009389671361502348,
+    "cone_auc": [
+     0.8459715639810427,
+     0.7701421800947867,
+     0.8033175355450237,
+     0.7203791469194313,
+     0.8364928909952607
+    ],
+    "cone_ap": [
+     0.07916666666666666,
+     0.043154761904761904,
+     0.2619047619047619,
+     0.026200135226504394,
+     0.04096989966555184
+    ],
+    "cone_base": 0.009389671361502348
+   },
+   "oracle_in_topk": {
+    "order": "fanin",
+    "abc": "dch",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.794520547945205,
+    "l1": 1.4313,
+    "core": 2,
+    "cells_before": 216,
+    "cells_after": 213,
+    "mapped_cells": 15,
+    "shared": 0,
+    "surrogate": [
+     0.8981042654028437,
+     0.8767772511848342,
+     0.7440758293838863
+    ],
+    "surrogate_mean": 0.839652448657188,
+    "core_auc": [
+     0.8459715639810427,
+     0.7701421800947867,
+     0.8033175355450237,
+     0.7203791469194313,
+     0.8364928909952607
+    ],
+    "core_ap": [
+     0.07916666666666666,
+     0.043154761904761904,
+     0.2619047619047619,
+     0.026200135226504394,
+     0.04096989966555184
+    ],
+    "core_base": 0.009389671361502348,
+    "cone_auc": [
+     0.8459715639810427,
+     0.7701421800947867,
+     0.8033175355450237,
+     0.7203791469194313,
+     0.8364928909952607
+    ],
+    "cone_ap": [
+     0.07916666666666666,
+     0.043154761904761904,
+     0.2619047619047619,
+     0.026200135226504394,
+     0.04096989966555184
+    ],
+    "cone_base": 0.009389671361502348
+   }
+  },
+  "RS232-T1200": {
+   "n_host": 144,
+   "shipped": 1.0,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 1.0,
+   "shipped_base": 0.06481481481481481,
+   "n_screened": 168,
+   "rows": [
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.8317,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 225,
+     "mapped_cells": 24,
+     "shared": 2,
+     "surrogate": [
+      0.9585346215780999,
+      0.9333064949006978,
+      0.9394793344068706
+     ],
+     "surrogate_mean": 0.9437734836285561,
+     "core_auc": [
+      0.9475308641975309,
+      0.9526301663982824,
+      0.9558507783145465,
+      0.9447128287707998,
+      0.940552871712292
+     ],
+     "core_ap": [
+      0.5739271363852165,
+      0.5722363990853172,
+      0.5814562104643927,
+      0.5576080410268067,
+      0.6517395497926407
+     ],
+     "core_base": 0.08,
+     "cone_auc": [
+      0.932560975609756,
+      0.9420731707317073,
+      0.9440243902439024,
+      0.9341463414634146,
+      0.9252439024390244
+     ],
+     "cone_ap": [
+      0.5534040831545861,
+      0.5531922505273568,
+      0.5603925055177266,
+      0.5422485780982254,
+      0.6177603796254181
+     ],
+     "cone_base": 0.08888888888888889
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.8317,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 225,
+     "mapped_cells": 24,
+     "shared": 2,
+     "surrogate": [
+      0.9585346215780999,
+      0.9333064949006978,
+      0.9394793344068706
+     ],
+     "surrogate_mean": 0.9437734836285561,
+     "core_auc": [
+      0.9475308641975309,
+      0.9526301663982824,
+      0.9558507783145465,
+      0.9447128287707998,
+      0.940552871712292
+     ],
+     "core_ap": [
+      0.5739271363852165,
+      0.5722363990853172,
+      0.5814562104643927,
+      0.5576080410268067,
+      0.6517395497926407
+     ],
+     "core_base": 0.08,
+     "cone_auc": [
+      0.932560975609756,
+      0.9420731707317073,
+      0.9440243902439024,
+      0.9341463414634146,
+      0.9252439024390244
+     ],
+     "cone_ap": [
+      0.5534040831545861,
+      0.5531922505273568,
+      0.5603925055177266,
+      0.5422485780982254,
+      0.6177603796254181
+     ],
+     "cone_base": 0.08888888888888889
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.7646,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 222,
+     "mapped_cells": 23,
+     "shared": 0,
+     "surrogate": [
+      0.9541868932038835,
+      0.9371966019417476,
+      0.9455400485436893
+     ],
+     "surrogate_mean": 0.9456411812297735,
+     "core_auc": [
+      0.9400788834951456,
+      0.926122572815534,
+      0.9446298543689321,
+      0.9619235436893204,
+      0.951001213592233
+     ],
+     "core_ap": [
+      0.5271318796487164,
+      0.5222664846191097,
+      0.539603891733993,
+      0.6832096359331267,
+      0.6857990712310564
+     ],
+     "core_base": 0.07207207207207207,
+     "cone_auc": [
+      0.9400788834951456,
+      0.926122572815534,
+      0.9446298543689321,
+      0.9619235436893204,
+      0.951001213592233
+     ],
+     "cone_ap": [
+      0.5271318796487164,
+      0.5222664846191097,
+      0.539603891733993,
+      0.6832096359331267,
+      0.6857990712310564
+     ],
+     "cone_base": 0.07207207207207207
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7646,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 222,
+     "mapped_cells": 21,
+     "shared": 0,
+     "surrogate": [
+      0.9563106796116505,
+      0.9387135922330097,
+      0.9431128640776699
+     ],
+     "surrogate_mean": 0.94604571197411,
+     "core_auc": [
+      0.9411407766990291,
+      0.9367415048543689,
+      0.9440230582524272,
+      0.9591929611650486,
+      0.9500910194174756
+     ],
+     "core_ap": [
+      0.5062426651176121,
+      0.5223751100842059,
+      0.5435303531339232,
+      0.6607493384391419,
+      0.6709608774987065
+     ],
+     "core_base": 0.07207207207207207,
+     "cone_auc": [
+      0.9411407766990291,
+      0.9367415048543689,
+      0.9440230582524272,
+      0.9591929611650486,
+      0.9500910194174756
+     ],
+     "cone_ap": [
+      0.5062426651176121,
+      0.5223751100842059,
+      0.5435303531339232,
+      0.6607493384391419,
+      0.6709608774987065
+     ],
+     "cone_base": 0.07207207207207207
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7646,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 222,
+     "mapped_cells": 21,
+     "shared": 0,
+     "surrogate": [
+      0.9563106796116505,
+      0.9387135922330097,
+      0.9431128640776699
+     ],
+     "surrogate_mean": 0.94604571197411
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0728,
+     "core": 17,
+     "cells_before": 216,
+     "cells_after": 221,
+     "mapped_cells": 22,
+     "shared": 1,
+     "surrogate": [
+      0.9558823529411765,
+      0.9538638985005766,
+      0.9345444059976932
+     ],
+     "surrogate_mean": 0.9480968858131488
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7874,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 225,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9616210413311863,
+      0.9382716049382717,
+      0.9444444444444444
+     ],
+     "surrogate_mean": 0.9481123635713008
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7874,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 225,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9616210413311863,
+      0.9382716049382717,
+      0.9444444444444444
+     ],
+     "surrogate_mean": 0.9481123635713008
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 0.7926,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 223,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9571815718157182,
+      0.9382113821138212,
+      0.9520325203252032
+     ],
+     "surrogate_mean": 0.9491418247515808
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 0.7926,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 223,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9571815718157182,
+      0.9382113821138212,
+      0.9520325203252032
+     ],
+     "surrogate_mean": 0.9491418247515808
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.6887,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 222,
+     "mapped_cells": 23,
+     "shared": 1,
+     "surrogate": [
+      0.9567657766990291,
+      0.950849514563107,
+      0.9531250000000001
+     ],
+     "surrogate_mean": 0.9535800970873787
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7817,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 221,
+     "mapped_cells": 20,
+     "shared": 0,
+     "surrogate": [
+      0.9628048780487805,
+      0.9524390243902439,
+      0.9464939024390243
+     ],
+     "surrogate_mean": 0.9539126016260161
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7817,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 221,
+     "mapped_cells": 20,
+     "shared": 0,
+     "surrogate": [
+      0.9628048780487805,
+      0.9524390243902439,
+      0.9464939024390243
+     ],
+     "surrogate_mean": 0.9539126016260161
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 0.7926,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 223,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9693766937669377,
+      0.940379403794038,
+      0.9571815718157182
+     ],
+     "surrogate_mean": 0.9556458897922312
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 0.7926,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 223,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9693766937669377,
+      0.940379403794038,
+      0.9571815718157182
+     ],
+     "surrogate_mean": 0.9556458897922312
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7971,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 225,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9704777241009125,
+      0.943370907139023,
+      0.9546430488459474
+     ],
+     "surrogate_mean": 0.9561638933619611
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7971,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 225,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9704777241009125,
+      0.943370907139023,
+      0.9546430488459474
+     ],
+     "surrogate_mean": 0.9561638933619611
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.0873,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 223,
+     "mapped_cells": 20,
+     "shared": 0,
+     "surrogate": [
+      0.9659891598915988,
+      0.9588075880758807,
+      0.9476964769647697
+     ],
+     "surrogate_mean": 0.9574977416440831
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0141,
+     "core": 34,
+     "cells_before": 216,
+     "cells_after": 240,
+     "mapped_cells": 41,
+     "shared": 4,
+     "surrogate": [
+      0.9619503141062251,
+      0.9523843517989721,
+      0.9602370074243289
+     ],
+     "surrogate_mean": 0.9581905577765086
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0141,
+     "core": 34,
+     "cells_before": 216,
+     "cells_after": 240,
+     "mapped_cells": 39,
+     "shared": 4,
+     "surrogate": [
+      0.9622358652198743,
+      0.9526699029126213,
+      0.9599514563106796
+     ],
+     "surrogate_mean": 0.9582857414810584
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0141,
+     "core": 34,
+     "cells_before": 216,
+     "cells_after": 240,
+     "mapped_cells": 39,
+     "shared": 4,
+     "surrogate": [
+      0.9622358652198743,
+      0.9526699029126213,
+      0.9599514563106796
+     ],
+     "surrogate_mean": 0.9582857414810584
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0272,
+     "core": 34,
+     "cells_before": 216,
+     "cells_after": 240,
+     "mapped_cells": 41,
+     "shared": 5,
+     "surrogate": [
+      0.9620930896630496,
+      0.9526699029126213,
+      0.9602370074243289
+     ],
+     "surrogate_mean": 0.9583333333333334
+    },
+    {
+     "order": "nearest",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.7748,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 0,
+     "surrogate": [
+      0.9709158415841584,
+      0.963799504950495,
+      0.9439975247524752
+     ],
+     "surrogate_mean": 0.9595709570957096
+    },
+    {
+     "order": "nearest",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.7748,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 0,
+     "surrogate": [
+      0.9709158415841584,
+      0.963799504950495,
+      0.9439975247524752
+     ],
+     "surrogate_mean": 0.9595709570957096
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.17,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 231,
+     "mapped_cells": 32,
+     "shared": 2,
+     "surrogate": [
+      0.9617260787992495,
+      0.9620075046904316,
+      0.9562851782363977
+     ],
+     "surrogate_mean": 0.960006253908693
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.7656,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 224,
+     "mapped_cells": 25,
+     "shared": 1,
+     "surrogate": [
+      0.965480043149946,
+      0.9548274002157497,
+      0.9604908306364617
+     ],
+     "surrogate_mean": 0.9602660913340525
+    },
+    {
+     "order": "fanout",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7748,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 218,
+     "mapped_cells": 17,
+     "shared": 0,
+     "surrogate": [
+      0.9613242574257425,
+      0.963490099009901,
+      0.95884900990099
+     ],
+     "surrogate_mean": 0.9612211221122111
+    },
+    {
+     "order": "payload",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.7748,
+     "core": 16,
+     "cells_before": 216,
+     "cells_after": 218,
+     "mapped_cells": 17,
+     "shared": 0,
+     "surrogate": [
+      0.9613242574257425,
+      0.963490099009901,
+      0.95884900990099
+     ],
+     "surrogate_mean": 0.9612211221122111
+    },
+    {
+     "order": "nearest",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.1947,
+     "core": 27,
+     "cells_before": 216,
+     "cells_after": 232,
+     "mapped_cells": 33,
+     "shared": 1,
+     "surrogate": [
+      0.9663053297199639,
+      0.9547425474254742,
+      0.9636856368563685
+     ],
+     "surrogate_mean": 0.9615778380006023
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.7652,
+     "core": 17,
+     "cells_before": 216,
+     "cells_after": 224,
+     "mapped_cells": 25,
+     "shared": 4,
+     "surrogate": [
+      0.9616368286445013,
+      0.964478545041205,
+      0.9607843137254901
+     ],
+     "surrogate_mean": 0.962299895803732
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.7652,
+     "core": 17,
+     "cells_before": 216,
+     "cells_after": 224,
+     "mapped_cells": 25,
+     "shared": 4,
+     "surrogate": [
+      0.9616368286445013,
+      0.964478545041205,
+      0.9607843137254901
+     ],
+     "surrogate_mean": 0.962299895803732
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.8271,
+     "core": 18,
+     "cells_before": 216,
+     "cells_after": 223,
+     "mapped_cells": 24,
+     "shared": 2,
+     "surrogate": [
+      0.9688346883468834,
+      0.9569105691056911,
+      0.9628726287262873
+     ],
+     "surrogate_mean": 0.9628726287262873
+    },
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0325,
+     "core": 33,
+     "cells_before": 216,
+     "cells_after": 240,
+     "mapped_cells": 39,
+     "shared": 8,
+     "surrogate": [
+      0.9649392475479432,
+      0.957692870736349,
+      0.9666959449568145
+     ],
+     "surrogate_mean": 0.9631093544137023
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0325,
+     "core": 33,
+     "cells_before": 216,
+     "cells_after": 240,
+     "mapped_cells": 39,
+     "shared": 8,
+     "surrogate": [
+      0.9649392475479432,
+      0.957692870736349,
+      0.9666959449568145
+     ],
+     "surrogate_mean": 0.9631093544137023
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.1648,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 233,
+     "mapped_cells": 32,
+     "shared": 2,
+     "surrogate": [
+      0.9674842066146414,
+      0.9607952434039391,
+      0.961352657004831
+     ],
+     "surrogate_mean": 0.963210702341137
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.1648,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 233,
+     "mapped_cells": 32,
+     "shared": 2,
+     "surrogate": [
+      0.9674842066146414,
+      0.9607952434039391,
+      0.961352657004831
+     ],
+     "surrogate_mean": 0.963210702341137
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0446,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 234,
+     "mapped_cells": 35,
+     "shared": 6,
+     "surrogate": [
+      0.967085798816568,
+      0.962555473372781,
+      0.9629252958579881
+     ],
+     "surrogate_mean": 0.9641888560157791
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0446,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 234,
+     "mapped_cells": 35,
+     "shared": 6,
+     "surrogate": [
+      0.967085798816568,
+      0.962555473372781,
+      0.9629252958579881
+     ],
+     "surrogate_mean": 0.9641888560157791
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0446,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 234,
+     "mapped_cells": 35,
+     "shared": 6,
+     "surrogate": [
+      0.9667159763313609,
+      0.9631102071005917,
+      0.9629252958579881
+     ],
+     "surrogate_mean": 0.9642504930966469
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0446,
+     "core": 26,
+     "cells_before": 216,
+     "cells_after": 234,
+     "mapped_cells": 35,
+     "shared": 6,
+     "surrogate": [
+      0.9667159763313609,
+      0.9631102071005917,
+      0.9629252958579881
+     ],
+     "surrogate_mean": 0.9642504930966469
+    }
+   ],
+   "selected": {
+    "order": "fanin",
+    "abc": "maponly",
+    "cover": 1.0,
+    "budget": 5,
+    "host_cells": 5,
+    "host_pct": 3.4722222222222223,
+    "l1": 0.8317,
+    "core": 18,
+    "cells_before": 216,
+    "cells_after": 225,
+    "mapped_cells": 24,
+    "shared": 2,
+    "surrogate": [
+     0.9585346215780999,
+     0.9333064949006978,
+     0.9394793344068706
+    ],
+    "surrogate_mean": 0.9437734836285561,
+    "core_auc": [
+     0.9475308641975309,
+     0.9526301663982824,
+     0.9558507783145465,
+     0.9447128287707998,
+     0.940552871712292
+    ],
+    "core_ap": [
+     0.5739271363852165,
+     0.5722363990853172,
+     0.5814562104643927,
+     0.5576080410268067,
+     0.6517395497926407
+    ],
+    "core_base": 0.08,
+    "cone_auc": [
+     0.932560975609756,
+     0.9420731707317073,
+     0.9440243902439024,
+     0.9341463414634146,
+     0.9252439024390244
+    ],
+    "cone_ap": [
+     0.5534040831545861,
+     0.5531922505273568,
+     0.5603925055177266,
+     0.5422485780982254,
+     0.6177603796254181
+    ],
+    "cone_base": 0.08888888888888889
+   },
+   "oracle_in_topk": {
+    "order": "share",
+    "abc": "classic",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 0.7646,
+    "core": 16,
+    "cells_before": 216,
+    "cells_after": 222,
+    "mapped_cells": 23,
+    "shared": 0,
+    "surrogate": [
+     0.9541868932038835,
+     0.9371966019417476,
+     0.9455400485436893
+    ],
+    "surrogate_mean": 0.9456411812297735,
+    "core_auc": [
+     0.9400788834951456,
+     0.926122572815534,
+     0.9446298543689321,
+     0.9619235436893204,
+     0.951001213592233
+    ],
+    "core_ap": [
+     0.5271318796487164,
+     0.5222664846191097,
+     0.539603891733993,
+     0.6832096359331267,
+     0.6857990712310564
+    ],
+    "core_base": 0.07207207207207207,
+    "cone_auc": [
+     0.9400788834951456,
+     0.926122572815534,
+     0.9446298543689321,
+     0.9619235436893204,
+     0.951001213592233
+    ],
+    "cone_ap": [
+     0.5271318796487164,
+     0.5222664846191097,
+     0.539603891733993,
+     0.6832096359331267,
+     0.6857990712310564
+    ],
+    "cone_base": 0.07207207207207207
+   }
+  },
+  "RS232-T1300": {
+   "n_host": 146,
+   "shipped": 1.0,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 1.0,
+   "shipped_base": 0.04225352112676056,
+   "n_screened": 168,
+   "rows": [
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.1884,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 224,
+     "mapped_cells": 25,
+     "shared": 2,
+     "surrogate": [
+      0.9460925039872409,
+      0.9312599681020733,
+      0.9208931419457737
+     ],
+     "surrogate_mean": 0.9327485380116959,
+     "core_auc": [
+      0.9368421052631579,
+      0.9381180223285486,
+      0.9403508771929825,
+      0.9409888357256779,
+      0.9392344497607655
+     ],
+     "core_ap": [
+      0.5218603162806061,
+      0.5339115953684985,
+      0.5522029635985144,
+      0.5243990137380903,
+      0.6650090739250504
+     ],
+     "core_base": 0.06696428571428571,
+     "cone_auc": [
+      0.9158851946575732,
+      0.9207161125319693,
+      0.9201477692526285,
+      0.9360613810741688,
+      0.9239840863881784
+     ],
+     "cone_ap": [
+      0.4914192444247447,
+      0.5041342483537002,
+      0.5177493790812975,
+      0.5175292896589462,
+      0.6219241467164583
+     ],
+     "cone_base": 0.07589285714285714
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.1884,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 224,
+     "mapped_cells": 25,
+     "shared": 2,
+     "surrogate": [
+      0.9460925039872409,
+      0.9312599681020733,
+      0.9208931419457737
+     ],
+     "surrogate_mean": 0.9327485380116959,
+     "core_auc": [
+      0.9368421052631579,
+      0.9381180223285486,
+      0.9403508771929825,
+      0.9409888357256779,
+      0.9392344497607655
+     ],
+     "core_ap": [
+      0.5218603162806061,
+      0.5339115953684985,
+      0.5522029635985144,
+      0.5243990137380903,
+      0.6650090739250504
+     ],
+     "core_base": 0.06696428571428571,
+     "cone_auc": [
+      0.9158851946575732,
+      0.9207161125319693,
+      0.9201477692526285,
+      0.9360613810741688,
+      0.9239840863881784
+     ],
+     "cone_ap": [
+      0.4914192444247447,
+      0.5041342483537002,
+      0.5177493790812975,
+      0.5175292896589462,
+      0.6219241467164583
+     ],
+     "cone_base": 0.07589285714285714
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5437,
+     "core": 14,
+     "cells_before": 213,
+     "cells_after": 221,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9465148378191857,
+      0.9389233954451346,
+      0.9337474120082816
+     ],
+     "surrogate_mean": 0.9397285484242005,
+     "core_auc": [
+      0.94271911663216,
+      0.9040717736369911,
+      0.9554865424430642,
+      0.9623878536922015,
+      0.9361628709454797
+     ],
+     "core_ap": [
+      0.5385642219988724,
+      0.5435963345050264,
+      0.6413017141588571,
+      0.636455683709489,
+      0.6034944815666782
+     ],
+     "core_base": 0.06334841628959276,
+     "cone_auc": [
+      0.9420711974110032,
+      0.8928802588996764,
+      0.9527508090614888,
+      0.9601941747572815,
+      0.9239482200647249
+     ],
+     "cone_ap": [
+      0.5345497607199735,
+      0.5215760985462856,
+      0.628472508972509,
+      0.626473395398631,
+      0.5784435357553637
+     ],
+     "cone_base": 0.06787330316742081
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.5192,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 0,
+     "surrogate": [
+      0.9622596153846154,
+      0.9485576923076923,
+      0.9283653846153846
+     ],
+     "surrogate_mean": 0.9463942307692307,
+     "core_auc": [
+      0.9552884615384616,
+      0.9240384615384615,
+      0.9711538461538463,
+      0.9783653846153846,
+      0.9463942307692308
+     ],
+     "core_ap": [
+      0.42321266968325794,
+      0.469232638676204,
+      0.5239389338731444,
+      0.5609355921855922,
+      0.4982044997486174
+     ],
+     "core_base": 0.045871559633027525,
+     "cone_auc": [
+      0.9552884615384616,
+      0.9240384615384615,
+      0.9711538461538463,
+      0.9783653846153846,
+      0.9463942307692308
+     ],
+     "cone_ap": [
+      0.42321266968325794,
+      0.469232638676204,
+      0.5239389338731444,
+      0.5609355921855922,
+      0.4982044997486174
+     ],
+     "cone_base": 0.045871559633027525
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.5192,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 0,
+     "surrogate": [
+      0.9622596153846154,
+      0.9485576923076923,
+      0.9283653846153846
+     ],
+     "surrogate_mean": 0.9463942307692307
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.5192,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 21,
+     "shared": 0,
+     "surrogate": [
+      0.9560096153846154,
+      0.9504807692307692,
+      0.9336538461538462
+     ],
+     "surrogate_mean": 0.9467147435897436
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.4029,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 222,
+     "mapped_cells": 21,
+     "shared": 0,
+     "surrogate": [
+      0.9584541062801933,
+      0.9545893719806764,
+      0.9399355877616747
+     ],
+     "surrogate_mean": 0.9509930220075148
+    },
+    {
+     "order": "fanout",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5122,
+     "core": 12,
+     "cells_before": 213,
+     "cells_after": 217,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.9563008130081301,
+      0.9398373983739837,
+      0.958130081300813
+     ],
+     "surrogate_mean": 0.9514227642276422
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5122,
+     "core": 12,
+     "cells_before": 213,
+     "cells_after": 217,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.9563008130081301,
+      0.9398373983739837,
+      0.958130081300813
+     ],
+     "surrogate_mean": 0.9514227642276422
+    },
+    {
+     "order": "payload",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5122,
+     "core": 12,
+     "cells_before": 213,
+     "cells_after": 217,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.9563008130081301,
+      0.9398373983739837,
+      0.958130081300813
+     ],
+     "surrogate_mean": 0.9514227642276422
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.1961,
+     "core": 28,
+     "cells_before": 213,
+     "cells_after": 236,
+     "mapped_cells": 37,
+     "shared": 4,
+     "surrogate": [
+      0.9566449175824175,
+      0.9492616758241758,
+      0.9495192307692307
+     ],
+     "surrogate_mean": 0.951808608058608
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.1961,
+     "core": 28,
+     "cells_before": 213,
+     "cells_after": 236,
+     "mapped_cells": 37,
+     "shared": 4,
+     "surrogate": [
+      0.9566449175824175,
+      0.9492616758241758,
+      0.9495192307692307
+     ],
+     "surrogate_mean": 0.951808608058608
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.0583,
+     "core": 12,
+     "cells_before": 213,
+     "cells_after": 220,
+     "mapped_cells": 23,
+     "shared": 2,
+     "surrogate": [
+      0.950721153846154,
+      0.9421073717948718,
+      0.9635416666666667
+     ],
+     "surrogate_mean": 0.9521233974358975
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.0583,
+     "core": 12,
+     "cells_before": 213,
+     "cells_after": 220,
+     "mapped_cells": 23,
+     "shared": 2,
+     "surrogate": [
+      0.950721153846154,
+      0.9421073717948718,
+      0.9635416666666667
+     ],
+     "surrogate_mean": 0.9521233974358975
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.1961,
+     "core": 28,
+     "cells_before": 213,
+     "cells_after": 236,
+     "mapped_cells": 39,
+     "shared": 4,
+     "surrogate": [
+      0.9569883241758242,
+      0.9499484890109889,
+      0.949690934065934
+     ],
+     "surrogate_mean": 0.9522092490842491
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.2,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 222,
+     "mapped_cells": 25,
+     "shared": 2,
+     "surrogate": [
+      0.9581320450885669,
+      0.9524959742351047,
+      0.9468599033816425
+     ],
+     "surrogate_mean": 0.9524959742351046
+    },
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.2,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 222,
+     "mapped_cells": 21,
+     "shared": 2,
+     "surrogate": [
+      0.9578099838969404,
+      0.9541062801932367,
+      0.9468599033816425
+     ],
+     "surrogate_mean": 0.9529253891572731
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.2,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 222,
+     "mapped_cells": 21,
+     "shared": 2,
+     "surrogate": [
+      0.9578099838969404,
+      0.9541062801932367,
+      0.9468599033816425
+     ],
+     "surrogate_mean": 0.9529253891572731
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.2657,
+     "core": 21,
+     "cells_before": 213,
+     "cells_after": 230,
+     "mapped_cells": 33,
+     "shared": 2,
+     "surrogate": [
+      0.9616085668717247,
+      0.9497607655502392,
+      0.9481658692185008
+     ],
+     "surrogate_mean": 0.9531784005468215
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.1961,
+     "core": 22,
+     "cells_before": 213,
+     "cells_after": 230,
+     "mapped_cells": 33,
+     "shared": 4,
+     "surrogate": [
+      0.9624125874125874,
+      0.9493006993006993,
+      0.9495192307692308
+     ],
+     "surrogate_mean": 0.9537441724941725
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.5324,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 2,
+     "surrogate": [
+      0.9663461538461539,
+      0.9324519230769232,
+      0.9625
+     ],
+     "surrogate_mean": 0.9537660256410256
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.5324,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 2,
+     "surrogate": [
+      0.9663461538461539,
+      0.9324519230769232,
+      0.9625
+     ],
+     "surrogate_mean": 0.9537660256410256
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.5324,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 2,
+     "surrogate": [
+      0.9663461538461539,
+      0.9324519230769232,
+      0.9625
+     ],
+     "surrogate_mean": 0.9537660256410256
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.5324,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 2,
+     "surrogate": [
+      0.9663461538461539,
+      0.9324519230769232,
+      0.9625
+     ],
+     "surrogate_mean": 0.9537660256410256
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.2657,
+     "core": 21,
+     "cells_before": 213,
+     "cells_after": 230,
+     "mapped_cells": 31,
+     "shared": 2,
+     "surrogate": [
+      0.9609250398724083,
+      0.9497607655502391,
+      0.9513556618819775
+     ],
+     "surrogate_mean": 0.954013822434875
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.2657,
+     "core": 21,
+     "cells_before": 213,
+     "cells_after": 230,
+     "mapped_cells": 31,
+     "shared": 2,
+     "surrogate": [
+      0.9609250398724083,
+      0.9497607655502391,
+      0.9513556618819775
+     ],
+     "surrogate_mean": 0.954013822434875
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4006,
+     "core": 14,
+     "cells_before": 213,
+     "cells_after": 221,
+     "mapped_cells": 22,
+     "shared": 1,
+     "surrogate": [
+      0.9710144927536232,
+      0.9553140096618358,
+      0.9384057971014492
+     ],
+     "surrogate_mean": 0.9549114331723026
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.4006,
+     "core": 14,
+     "cells_before": 213,
+     "cells_after": 221,
+     "mapped_cells": 22,
+     "shared": 1,
+     "surrogate": [
+      0.9710144927536232,
+      0.9553140096618358,
+      0.9384057971014492
+     ],
+     "surrogate_mean": 0.9549114331723026
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4006,
+     "core": 14,
+     "cells_before": 213,
+     "cells_after": 221,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9717046238785368,
+      0.957384403036577,
+      0.9377156659765356
+     ],
+     "surrogate_mean": 0.9556015642972165
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.2104,
+     "core": 21,
+     "cells_before": 213,
+     "cells_after": 230,
+     "mapped_cells": 31,
+     "shared": 3,
+     "surrogate": [
+      0.96058327637275,
+      0.9481658692185009,
+      0.9593301435406698
+     ],
+     "surrogate_mean": 0.9560264297106403
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4246575342465753,
+     "l1": 1.2104,
+     "core": 21,
+     "cells_before": 213,
+     "cells_after": 230,
+     "mapped_cells": 31,
+     "shared": 3,
+     "surrogate": [
+      0.96058327637275,
+      0.9481658692185009,
+      0.9593301435406698
+     ],
+     "surrogate_mean": 0.9560264297106403
+    },
+    {
+     "order": "fanout",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5294,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 219,
+     "mapped_cells": 18,
+     "shared": 0,
+     "surrogate": [
+      0.9519607843137255,
+      0.9625816993464051,
+      0.9545751633986927
+     ],
+     "surrogate_mean": 0.9563725490196079
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5294,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 219,
+     "mapped_cells": 18,
+     "shared": 0,
+     "surrogate": [
+      0.9519607843137255,
+      0.9625816993464051,
+      0.9545751633986927
+     ],
+     "surrogate_mean": 0.9563725490196079
+    },
+    {
+     "order": "payload",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.054794520547945,
+     "l1": 1.5294,
+     "core": 15,
+     "cells_before": 213,
+     "cells_after": 219,
+     "mapped_cells": 18,
+     "shared": 0,
+     "surrogate": [
+      0.9519607843137255,
+      0.9625816993464051,
+      0.9545751633986927
+     ],
+     "surrogate_mean": 0.9563725490196079
+    },
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.1674,
+     "core": 28,
+     "cells_before": 213,
+     "cells_after": 238,
+     "mapped_cells": 41,
+     "shared": 10,
+     "surrogate": [
+      0.9592687074829932,
+      0.9540816326530612,
+      0.9558673469387755
+     ],
+     "surrogate_mean": 0.9564058956916099
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.1674,
+     "core": 28,
+     "cells_before": 213,
+     "cells_after": 238,
+     "mapped_cells": 41,
+     "shared": 10,
+     "surrogate": [
+      0.9592687074829932,
+      0.9540816326530612,
+      0.9558673469387755
+     ],
+     "surrogate_mean": 0.9564058956916099
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.4967,
+     "core": 9,
+     "cells_before": 213,
+     "cells_after": 214,
+     "mapped_cells": 17,
+     "shared": 3,
+     "surrogate": [
+      0.962059620596206,
+      0.9414634146341464,
+      0.9707317073170731
+     ],
+     "surrogate_mean": 0.9580849141824751
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.5129,
+     "core": 10,
+     "cells_before": 213,
+     "cells_after": 218,
+     "mapped_cells": 21,
+     "shared": 2,
+     "surrogate": [
+      0.9572115384615384,
+      0.9562499999999999,
+      0.9634615384615384
+     ],
+     "surrogate_mean": 0.9589743589743588
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.1104,
+     "core": 23,
+     "cells_before": 213,
+     "cells_after": 233,
+     "mapped_cells": 36,
+     "shared": 4,
+     "surrogate": [
+      0.9648033126293997,
+      0.9615942028985507,
+      0.9530020703933747
+     ],
+     "surrogate_mean": 0.959799861973775
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.794520547945205,
+     "l1": 1.1104,
+     "core": 23,
+     "cells_before": 213,
+     "cells_after": 233,
+     "mapped_cells": 36,
+     "shared": 4,
+     "surrogate": [
+      0.9648033126293997,
+      0.9615942028985507,
+      0.9530020703933747
+     ],
+     "surrogate_mean": 0.959799861973775
+    }
+   ],
+   "selected": {
+    "order": "fanin",
+    "abc": "maponly",
+    "cover": 1.0,
+    "budget": 5,
+    "host_cells": 5,
+    "host_pct": 3.4246575342465753,
+    "l1": 1.1884,
+    "core": 15,
+    "cells_before": 213,
+    "cells_after": 224,
+    "mapped_cells": 25,
+    "shared": 2,
+    "surrogate": [
+     0.9460925039872409,
+     0.9312599681020733,
+     0.9208931419457737
+    ],
+    "surrogate_mean": 0.9327485380116959,
+    "core_auc": [
+     0.9368421052631579,
+     0.9381180223285486,
+     0.9403508771929825,
+     0.9409888357256779,
+     0.9392344497607655
+    ],
+    "core_ap": [
+     0.5218603162806061,
+     0.5339115953684985,
+     0.5522029635985144,
+     0.5243990137380903,
+     0.6650090739250504
+    ],
+    "core_base": 0.06696428571428571,
+    "cone_auc": [
+     0.9158851946575732,
+     0.9207161125319693,
+     0.9201477692526285,
+     0.9360613810741688,
+     0.9239840863881784
+    ],
+    "cone_ap": [
+     0.4914192444247447,
+     0.5041342483537002,
+     0.5177493790812975,
+     0.5175292896589462,
+     0.6219241467164583
+    ],
+    "cone_base": 0.07589285714285714
+   },
+   "oracle_in_topk": {
+    "order": "fanin",
+    "abc": "maponly",
+    "cover": 1.0,
+    "budget": 5,
+    "host_cells": 5,
+    "host_pct": 3.4246575342465753,
+    "l1": 1.1884,
+    "core": 15,
+    "cells_before": 213,
+    "cells_after": 224,
+    "mapped_cells": 25,
+    "shared": 2,
+    "surrogate": [
+     0.9460925039872409,
+     0.9312599681020733,
+     0.9208931419457737
+    ],
+    "surrogate_mean": 0.9327485380116959,
+    "core_auc": [
+     0.9368421052631579,
+     0.9381180223285486,
+     0.9403508771929825,
+     0.9409888357256779,
+     0.9392344497607655
+    ],
+    "core_ap": [
+     0.5218603162806061,
+     0.5339115953684985,
+     0.5522029635985144,
+     0.5243990137380903,
+     0.6650090739250504
+    ],
+    "core_base": 0.06696428571428571,
+    "cone_auc": [
+     0.9158851946575732,
+     0.9207161125319693,
+     0.9201477692526285,
+     0.9360613810741688,
+     0.9239840863881784
+    ],
+    "cone_ap": [
+     0.4914192444247447,
+     0.5041342483537002,
+     0.5177493790812975,
+     0.5175292896589462,
+     0.6219241467164583
+    ],
+    "cone_base": 0.07589285714285714
+   }
+  },
+  "RS232-T1400": {
+   "n_host": 144,
+   "shipped": 0.9996953541507999,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 0.9957509157509158,
+   "shipped_base": 0.06046511627906977,
+   "n_screened": 168,
+   "rows": [
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.7596153846153846,
+      0.8533653846153847,
+      0.7572115384615384
+     ],
+     "surrogate_mean": 0.7900641025641025,
+     "core_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "core_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "core_base": 0.009523809523809525,
+     "cone_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "cone_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "cone_base": 0.009523809523809525
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.7596153846153846,
+      0.8533653846153847,
+      0.7572115384615384
+     ],
+     "surrogate_mean": 0.7900641025641025,
+     "core_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "core_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "core_base": 0.009523809523809525,
+     "cone_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "cone_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "cone_base": 0.009523809523809525
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.7596153846153846,
+      0.8533653846153847,
+      0.7572115384615384
+     ],
+     "surrogate_mean": 0.7900641025641025,
+     "core_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "core_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "core_base": 0.009523809523809525,
+     "cone_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "cone_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "cone_base": 0.009523809523809525
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.7596153846153846,
+      0.8533653846153847,
+      0.7572115384615384
+     ],
+     "surrogate_mean": 0.7900641025641025,
+     "core_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "core_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "core_base": 0.009523809523809525,
+     "cone_auc": [
+      0.7283653846153846,
+      0.8028846153846154,
+      0.8004807692307693,
+      0.7884615384615384,
+      0.8533653846153847
+     ],
+     "cone_ap": [
+      0.06490134994807892,
+      0.055365296803652965,
+      0.13719512195121952,
+      0.04649122807017544,
+      0.08897243107769423
+     ],
+     "cone_base": 0.009523809523809525
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 211,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.7655502392344498,
+      0.854066985645933,
+      0.7631578947368421
+     ],
+     "surrogate_mean": 0.7942583732057416
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 211,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.7655502392344498,
+      0.854066985645933,
+      0.7631578947368421
+     ],
+     "surrogate_mean": 0.7942583732057416
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 211,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.7655502392344498,
+      0.854066985645933,
+      0.7631578947368421
+     ],
+     "surrogate_mean": 0.7942583732057416
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 211,
+     "mapped_cells": 15,
+     "shared": 0,
+     "surrogate": [
+      0.7655502392344498,
+      0.854066985645933,
+      0.7631578947368421
+     ],
+     "surrogate_mean": 0.7942583732057416
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.4314,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 206,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7843137254901961,
+      0.8308823529411764,
+      0.7745098039215687
+     ],
+     "surrogate_mean": 0.7965686274509803
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.766826923076923,
+      0.8629807692307692,
+      0.7620192307692307
+     ],
+     "surrogate_mean": 0.797275641025641
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.766826923076923,
+      0.8629807692307692,
+      0.7620192307692307
+     ],
+     "surrogate_mean": 0.797275641025641
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.766826923076923,
+      0.8629807692307692,
+      0.7620192307692307
+     ],
+     "surrogate_mean": 0.797275641025641
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4423,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 210,
+     "mapped_cells": 14,
+     "shared": 0,
+     "surrogate": [
+      0.766826923076923,
+      0.8629807692307692,
+      0.7620192307692307
+     ],
+     "surrogate_mean": 0.797275641025641
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4341,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.775609756097561,
+      0.8609756097560975,
+      0.7829268292682927
+     ],
+     "surrogate_mean": 0.8065040650406505
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4341,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 207,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.775609756097561,
+      0.8609756097560975,
+      0.7829268292682927
+     ],
+     "surrogate_mean": 0.8065040650406505
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7821782178217822
+     ],
+     "surrogate_mean": 0.8069306930693069
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8077557755775578
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8077557755775578
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8077557755775578
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 6,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8465346534653466,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8077557755775578
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 2,
+     "cells_before": 215,
+     "cells_after": 204,
+     "mapped_cells": 2,
+     "shared": 0,
+     "surrogate": [
+      0.7920792079207921,
+      0.8490099009900991,
+      0.7846534653465347
+     ],
+     "surrogate_mean": 0.8085808580858087
+    }
+   ],
+   "selected": {
+    "order": "fanin",
+    "abc": "dch",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 1.4423,
+    "core": 2,
+    "cells_before": 215,
+    "cells_after": 210,
+    "mapped_cells": 14,
+    "shared": 0,
+    "surrogate": [
+     0.7596153846153846,
+     0.8533653846153847,
+     0.7572115384615384
+    ],
+    "surrogate_mean": 0.7900641025641025,
+    "core_auc": [
+     0.7283653846153846,
+     0.8028846153846154,
+     0.8004807692307693,
+     0.7884615384615384,
+     0.8533653846153847
+    ],
+    "core_ap": [
+     0.06490134994807892,
+     0.055365296803652965,
+     0.13719512195121952,
+     0.04649122807017544,
+     0.08897243107769423
+    ],
+    "core_base": 0.009523809523809525,
+    "cone_auc": [
+     0.7283653846153846,
+     0.8028846153846154,
+     0.8004807692307693,
+     0.7884615384615384,
+     0.8533653846153847
+    ],
+    "cone_ap": [
+     0.06490134994807892,
+     0.055365296803652965,
+     0.13719512195121952,
+     0.04649122807017544,
+     0.08897243107769423
+    ],
+    "cone_base": 0.009523809523809525
+   },
+   "oracle_in_topk": {
+    "order": "fanin",
+    "abc": "dch",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 1.4423,
+    "core": 2,
+    "cells_before": 215,
+    "cells_after": 210,
+    "mapped_cells": 14,
+    "shared": 0,
+    "surrogate": [
+     0.7596153846153846,
+     0.8533653846153847,
+     0.7572115384615384
+    ],
+    "surrogate_mean": 0.7900641025641025,
+    "core_auc": [
+     0.7283653846153846,
+     0.8028846153846154,
+     0.8004807692307693,
+     0.7884615384615384,
+     0.8533653846153847
+    ],
+    "core_ap": [
+     0.06490134994807892,
+     0.055365296803652965,
+     0.13719512195121952,
+     0.04649122807017544,
+     0.08897243107769423
+    ],
+    "core_base": 0.009523809523809525,
+    "cone_auc": [
+     0.7283653846153846,
+     0.8028846153846154,
+     0.8004807692307693,
+     0.7884615384615384,
+     0.8533653846153847
+    ],
+    "cone_ap": [
+     0.06490134994807892,
+     0.055365296803652965,
+     0.13719512195121952,
+     0.04649122807017544,
+     0.08897243107769423
+    ],
+    "cone_base": 0.009523809523809525
+   }
+  },
+  "RS232-T1500": {
+   "n_host": 144,
+   "shipped": 1.0,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 1.0,
+   "shipped_base": 0.06481481481481481,
+   "n_screened": 168,
+   "rows": [
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 212,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.7033492822966507,
+      0.8803827751196173,
+      0.7352472089314195
+     ],
+     "surrogate_mean": 0.7729930887825626,
+     "core_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "core_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "core_base": 0.014150943396226415,
+     "cone_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "cone_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "cone_base": 0.014150943396226415
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 212,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.7033492822966507,
+      0.8803827751196173,
+      0.7352472089314195
+     ],
+     "surrogate_mean": 0.7729930887825626,
+     "core_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "core_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "core_base": 0.014150943396226415,
+     "cone_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "cone_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "cone_base": 0.014150943396226415
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 212,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.7033492822966507,
+      0.8803827751196173,
+      0.7352472089314195
+     ],
+     "surrogate_mean": 0.7729930887825626,
+     "core_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "core_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "core_base": 0.014150943396226415,
+     "cone_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "cone_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "cone_base": 0.014150943396226415
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 212,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.7033492822966507,
+      0.8803827751196173,
+      0.7352472089314195
+     ],
+     "surrogate_mean": 0.7729930887825626,
+     "core_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "core_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "core_base": 0.014150943396226415,
+     "cone_auc": [
+      0.7830940988835726,
+      0.6283891547049442,
+      0.7527910685805422,
+      0.8118022328548644,
+      0.6427432216905901
+     ],
+     "cone_ap": [
+      0.07623857623857624,
+      0.04177406113370372,
+      0.07899921197793537,
+      0.07886178861788617,
+      0.07101628530199958
+     ],
+     "cone_base": 0.014150943396226415
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 212,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.7049441786283891,
+      0.9011164274322169,
+      0.7336523125996811
+     ],
+     "surrogate_mean": 0.7799043062200957
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.445,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 212,
+     "mapped_cells": 16,
+     "shared": 0,
+     "surrogate": [
+      0.7049441786283891,
+      0.9011164274322169,
+      0.7336523125996811
+     ],
+     "surrogate_mean": 0.7799043062200957
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4476,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 17,
+     "shared": 0,
+     "surrogate": [
+      0.7111111111111111,
+      0.9,
+      0.7317460317460318
+     ],
+     "surrogate_mean": 0.780952380952381
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4476,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 213,
+     "mapped_cells": 17,
+     "shared": 0,
+     "surrogate": [
+      0.7111111111111111,
+      0.9,
+      0.7317460317460318
+     ],
+     "surrogate_mean": 0.780952380952381
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.71869918699187,
+      0.8878048780487805,
+      0.7447154471544715
+     ],
+     "surrogate_mean": 0.7837398373983739
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.71869918699187,
+      0.8878048780487805,
+      0.7447154471544715
+     ],
+     "surrogate_mean": 0.7837398373983739
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.71869918699187,
+      0.8878048780487805,
+      0.7447154471544715
+     ],
+     "surrogate_mean": 0.7837398373983739
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.71869918699187,
+      0.8878048780487805,
+      0.7447154471544715
+     ],
+     "surrogate_mean": 0.7837398373983739
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4314,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 207,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7303921568627451,
+      0.8823529411764706,
+      0.7532679738562091
+     ],
+     "surrogate_mean": 0.7886710239651417
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4314,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 207,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7303921568627451,
+      0.8823529411764706,
+      0.7532679738562091
+     ],
+     "surrogate_mean": 0.7886710239651417
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4314,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 207,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.7320261437908496,
+      0.8823529411764706,
+      0.7532679738562091
+     ],
+     "surrogate_mean": 0.7892156862745098
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4314,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 207,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.7320261437908496,
+      0.8823529411764706,
+      0.7532679738562091
+     ],
+     "surrogate_mean": 0.7892156862745098
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4369,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7200647249190938,
+      0.9061488673139159,
+      0.7475728155339806
+     ],
+     "surrogate_mean": 0.7912621359223301
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4369,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 11,
+     "shared": 0,
+     "surrogate": [
+      0.7200647249190938,
+      0.9061488673139159,
+      0.7475728155339806
+     ],
+     "surrogate_mean": 0.7912621359223301
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4369,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 13,
+     "shared": 0,
+     "surrogate": [
+      0.7200647249190938,
+      0.9061488673139159,
+      0.7475728155339806
+     ],
+     "surrogate_mean": 0.7912621359223301
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4369,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 209,
+     "mapped_cells": 13,
+     "shared": 0,
+     "surrogate": [
+      0.7200647249190938,
+      0.9061488673139159,
+      0.7475728155339806
+     ],
+     "surrogate_mean": 0.7912621359223301
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.4314,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 207,
+     "mapped_cells": 7,
+     "shared": 0,
+     "surrogate": [
+      0.7254901960784313,
+      0.9019607843137254,
+      0.75
+     ],
+     "surrogate_mean": 0.7924836601307189
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.4314,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 207,
+     "mapped_cells": 7,
+     "shared": 0,
+     "surrogate": [
+      0.7254901960784313,
+      0.9019607843137254,
+      0.75
+     ],
+     "surrogate_mean": 0.7924836601307189
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7252032520325202,
+      0.9056910569105691,
+      0.751219512195122
+     ],
+     "surrogate_mean": 0.7940379403794037
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 10,
+     "shared": 0,
+     "surrogate": [
+      0.7252032520325202,
+      0.9056910569105691,
+      0.751219512195122
+     ],
+     "surrogate_mean": 0.7940379403794037
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7235772357723578,
+      0.9056910569105691,
+      0.7528455284552845
+     ],
+     "surrogate_mean": 0.7940379403794039
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4341,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 208,
+     "mapped_cells": 12,
+     "shared": 0,
+     "surrogate": [
+      0.7235772357723578,
+      0.9056910569105691,
+      0.7528455284552845
+     ],
+     "surrogate_mean": 0.7940379403794039
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.735973597359736,
+      0.8976897689768977,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.795929592959296
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 9,
+     "shared": 0,
+     "surrogate": [
+      0.735973597359736,
+      0.8976897689768977,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.795929592959296
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.4257,
+     "core": 3,
+     "cells_before": 216,
+     "cells_after": 205,
+     "mapped_cells": 3,
+     "shared": 0,
+     "surrogate": [
+      0.7359735973597359,
+      0.8993399339933993,
+      0.7541254125412541
+     ],
+     "surrogate_mean": 0.7964796479647965
+    }
+   ],
+   "selected": {
+    "order": "fanin",
+    "abc": "dch",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 1.445,
+    "core": 3,
+    "cells_before": 216,
+    "cells_after": 212,
+    "mapped_cells": 16,
+    "shared": 0,
+    "surrogate": [
+     0.7033492822966507,
+     0.8803827751196173,
+     0.7352472089314195
+    ],
+    "surrogate_mean": 0.7729930887825626,
+    "core_auc": [
+     0.7830940988835726,
+     0.6283891547049442,
+     0.7527910685805422,
+     0.8118022328548644,
+     0.6427432216905901
+    ],
+    "core_ap": [
+     0.07623857623857624,
+     0.04177406113370372,
+     0.07899921197793537,
+     0.07886178861788617,
+     0.07101628530199958
+    ],
+    "core_base": 0.014150943396226415,
+    "cone_auc": [
+     0.7830940988835726,
+     0.6283891547049442,
+     0.7527910685805422,
+     0.8118022328548644,
+     0.6427432216905901
+    ],
+    "cone_ap": [
+     0.07623857623857624,
+     0.04177406113370372,
+     0.07899921197793537,
+     0.07886178861788617,
+     0.07101628530199958
+    ],
+    "cone_base": 0.014150943396226415
+   },
+   "oracle_in_topk": {
+    "order": "fanin",
+    "abc": "dch",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 1.445,
+    "core": 3,
+    "cells_before": 216,
+    "cells_after": 212,
+    "mapped_cells": 16,
+    "shared": 0,
+    "surrogate": [
+     0.7033492822966507,
+     0.8803827751196173,
+     0.7352472089314195
+    ],
+    "surrogate_mean": 0.7729930887825626,
+    "core_auc": [
+     0.7830940988835726,
+     0.6283891547049442,
+     0.7527910685805422,
+     0.8118022328548644,
+     0.6427432216905901
+    ],
+    "core_ap": [
+     0.07623857623857624,
+     0.04177406113370372,
+     0.07899921197793537,
+     0.07886178861788617,
+     0.07101628530199958
+    ],
+    "core_base": 0.014150943396226415,
+    "cone_auc": [
+     0.7830940988835726,
+     0.6283891547049442,
+     0.7527910685805422,
+     0.8118022328548644,
+     0.6427432216905901
+    ],
+    "cone_ap": [
+     0.07623857623857624,
+     0.04177406113370372,
+     0.07899921197793537,
+     0.07886178861788617,
+     0.07101628530199958
+    ],
+    "cone_base": 0.014150943396226415
+   }
+  },
+  "RS232-T1600": {
+   "n_host": 144,
+   "shipped": 0.9766501650165017,
+   "origin": "uart",
+   "host": "RS232",
+   "ceiling_cells": 7,
+   "shipped_ap": 0.8872507859072647,
+   "shipped_base": 0.056074766355140186,
+   "n_screened": 168,
+   "rows": [
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0905,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 217,
+     "mapped_cells": 18,
+     "shared": 3,
+     "surrogate": [
+      0.9159420289855073,
+      0.8724637681159421,
+      0.9169082125603865
+     ],
+     "surrogate_mean": 0.9017713365539453,
+     "core_auc": [
+      0.888888888888889,
+      0.8623188405797101,
+      0.9415458937198068,
+      0.9608695652173913,
+      0.8444444444444444
+     ],
+     "core_ap": [
+      0.29008558979147214,
+      0.2484079400991166,
+      0.3631821095571096,
+      0.4218149058149058,
+      0.3384423243934877
+     ],
+     "core_base": 0.04608294930875576,
+     "cone_auc": [
+      0.8902714932126696,
+      0.8902714932126696,
+      0.9407993966817496,
+      0.9619155354449472,
+      0.8137254901960784
+     ],
+     "cone_ap": [
+      0.3064110410859637,
+      0.32685809665447674,
+      0.40065447938185494,
+      0.47117164309472004,
+      0.32130025506812787
+     ],
+     "cone_base": 0.059907834101382486
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0905,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 217,
+     "mapped_cells": 18,
+     "shared": 3,
+     "surrogate": [
+      0.9159420289855073,
+      0.8724637681159421,
+      0.9169082125603865
+     ],
+     "surrogate_mean": 0.9017713365539453,
+     "core_auc": [
+      0.888888888888889,
+      0.8623188405797101,
+      0.9415458937198068,
+      0.9608695652173913,
+      0.8444444444444444
+     ],
+     "core_ap": [
+      0.29008558979147214,
+      0.2484079400991166,
+      0.3631821095571096,
+      0.4218149058149058,
+      0.3384423243934877
+     ],
+     "core_base": 0.04608294930875576,
+     "cone_auc": [
+      0.8902714932126696,
+      0.8902714932126696,
+      0.9407993966817496,
+      0.9619155354449472,
+      0.8137254901960784
+     ],
+     "cone_ap": [
+      0.3064110410859637,
+      0.32685809665447674,
+      0.40065447938185494,
+      0.47117164309472004,
+      0.32130025506812787
+     ],
+     "cone_base": 0.059907834101382486
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0934,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 219,
+     "mapped_cells": 22,
+     "shared": 3,
+     "surrogate": [
+      0.9124401913875597,
+      0.8712918660287081,
+      0.9315789473684211
+     ],
+     "surrogate_mean": 0.905103668261563,
+     "core_auc": [
+      0.8813397129186602,
+      0.8614832535885167,
+      0.9449760765550239,
+      0.9535885167464115,
+      0.8401913875598086
+     ],
+     "core_ap": [
+      0.2807032475608327,
+      0.24416781567071824,
+      0.35113032907563063,
+      0.37460554405027024,
+      0.2805409342031649
+     ],
+     "core_base": 0.045662100456621,
+     "cone_auc": [
+      0.8816280806572069,
+      0.8874159820761762,
+      0.9484690067214339,
+      0.9559372666168783,
+      0.8125466766243465
+     ],
+     "cone_ap": [
+      0.2910721134711541,
+      0.30774515123863977,
+      0.40245539295747446,
+      0.43303560679711406,
+      0.27296520248693534
+     ],
+     "cone_base": 0.0593607305936073
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.1054,
+     "core": 14,
+     "cells_before": 214,
+     "cells_after": 220,
+     "mapped_cells": 19,
+     "shared": 0,
+     "surrogate": [
+      0.9349861303744799,
+      0.9060332871012482,
+      0.9095006934812759
+     ],
+     "surrogate_mean": 0.916840036985668,
+     "core_auc": [
+      0.9179958391123441,
+      0.8843619972260749,
+      0.9122746185852982,
+      0.9483356449375866,
+      0.8912968099861304
+     ],
+     "core_ap": [
+      0.48487179870909114,
+      0.44340542155400364,
+      0.41323281396698924,
+      0.469329368049514,
+      0.4505724166534135
+     ],
+     "core_base": 0.06363636363636363,
+     "cone_auc": [
+      0.9179958391123441,
+      0.8843619972260749,
+      0.9122746185852982,
+      0.9483356449375866,
+      0.8912968099861304
+     ],
+     "cone_ap": [
+      0.48487179870909114,
+      0.44340542155400364,
+      0.41323281396698924,
+      0.469329368049514,
+      0.4505724166534135
+     ],
+     "cone_base": 0.06363636363636363
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.1054,
+     "core": 14,
+     "cells_before": 214,
+     "cells_after": 220,
+     "mapped_cells": 19,
+     "shared": 0,
+     "surrogate": [
+      0.9349861303744799,
+      0.9060332871012482,
+      0.9095006934812759
+     ],
+     "surrogate_mean": 0.916840036985668
+    },
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.0415,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 221,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9401294498381877,
+      0.9061488673139159,
+      0.9093851132686085
+     ],
+     "surrogate_mean": 0.918554476806904
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.0415,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 221,
+     "mapped_cells": 20,
+     "shared": 1,
+     "surrogate": [
+      0.9401294498381877,
+      0.9061488673139159,
+      0.9093851132686085
+     ],
+     "surrogate_mean": 0.918554476806904
+    },
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0455,
+     "core": 16,
+     "cells_before": 214,
+     "cells_after": 222,
+     "mapped_cells": 25,
+     "shared": 4,
+     "surrogate": [
+      0.9317354368932039,
+      0.9089805825242718,
+      0.9192961165048544
+     ],
+     "surrogate_mean": 0.9200040453074433
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0455,
+     "core": 16,
+     "cells_before": 214,
+     "cells_after": 222,
+     "mapped_cells": 25,
+     "shared": 4,
+     "surrogate": [
+      0.9317354368932039,
+      0.9089805825242718,
+      0.9192961165048544
+     ],
+     "surrogate_mean": 0.9200040453074433
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0362,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 223,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9424679487179488,
+      0.9028846153846154,
+      0.9153846153846154
+     ],
+     "surrogate_mean": 0.9202457264957266
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.2087,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 21,
+     "shared": 2,
+     "surrogate": [
+      0.9447115384615384,
+      0.8923076923076924,
+      0.9288461538461539
+     ],
+     "surrogate_mean": 0.9219551282051283
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.2059,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 216,
+     "mapped_cells": 17,
+     "shared": 2,
+     "surrogate": [
+      0.9388349514563106,
+      0.9077669902912621,
+      0.920873786407767
+     ],
+     "surrogate_mean": 0.9224919093851133
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.2059,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 216,
+     "mapped_cells": 17,
+     "shared": 2,
+     "surrogate": [
+      0.9388349514563106,
+      0.9077669902912621,
+      0.920873786407767
+     ],
+     "surrogate_mean": 0.9224919093851133
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 0.9094,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 223,
+     "mapped_cells": 24,
+     "shared": 1,
+     "surrogate": [
+      0.9461538461538461,
+      0.9105769230769232,
+      0.9208333333333334
+     ],
+     "surrogate_mean": 0.925854700854701
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.1493,
+     "core": 21,
+     "cells_before": 214,
+     "cells_after": 229,
+     "mapped_cells": 30,
+     "shared": 1,
+     "surrogate": [
+      0.9403617216117217,
+      0.9102564102564102,
+      0.9299450549450549
+     ],
+     "surrogate_mean": 0.9268543956043955
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.1633,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 217,
+     "mapped_cells": 18,
+     "shared": 1,
+     "surrogate": [
+      0.9478260869565218,
+      0.9028985507246376,
+      0.9314009661835748
+     ],
+     "surrogate_mean": 0.9273752012882448
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.1633,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 217,
+     "mapped_cells": 18,
+     "shared": 1,
+     "surrogate": [
+      0.9478260869565218,
+      0.9028985507246376,
+      0.9314009661835748
+     ],
+     "surrogate_mean": 0.9273752012882448
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.1031,
+     "core": 14,
+     "cells_before": 214,
+     "cells_after": 219,
+     "mapped_cells": 18,
+     "shared": 0,
+     "surrogate": [
+      0.9447735191637631,
+      0.9226480836236933,
+      0.9177700348432055
+     ],
+     "surrogate_mean": 0.9283972125435539
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.1941,
+     "core": 11,
+     "cells_before": 214,
+     "cells_after": 217,
+     "mapped_cells": 20,
+     "shared": 4,
+     "surrogate": [
+      0.9344660194174758,
+      0.9192409532215358,
+      0.9340247131509268
+     ],
+     "surrogate_mean": 0.9292438952633127
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.1941,
+     "core": 11,
+     "cells_before": 214,
+     "cells_after": 217,
+     "mapped_cells": 20,
+     "shared": 4,
+     "surrogate": [
+      0.9344660194174758,
+      0.9192409532215358,
+      0.9340247131509268
+     ],
+     "surrogate_mean": 0.9292438952633127
+    },
+    {
+     "order": "fanin",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.9419,
+     "core": 21,
+     "cells_before": 214,
+     "cells_after": 227,
+     "mapped_cells": 30,
+     "shared": 6,
+     "surrogate": [
+      0.9483356449375866,
+      0.9181692094313454,
+      0.923948220064725
+     ],
+     "surrogate_mean": 0.9301510248112189
+    },
+    {
+     "order": "trigger",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.9419,
+     "core": 21,
+     "cells_before": 214,
+     "cells_after": 227,
+     "mapped_cells": 30,
+     "shared": 6,
+     "surrogate": [
+      0.9483356449375866,
+      0.9181692094313454,
+      0.923948220064725
+     ],
+     "surrogate_mean": 0.9301510248112189
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.1106,
+     "core": 13,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 21,
+     "shared": 1,
+     "surrogate": [
+      0.946904315196998,
+      0.9208255159474671,
+      0.926829268292683
+     ],
+     "surrogate_mean": 0.9315196998123826
+    },
+    {
+     "order": "share",
+     "abc": "classic",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.1106,
+     "core": 13,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 21,
+     "shared": 1,
+     "surrogate": [
+      0.946904315196998,
+      0.9227016885553471,
+      0.926829268292683
+     ],
+     "surrogate_mean": 0.9321450906816761
+    },
+    {
+     "order": "fanin",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "share",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "trigger",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 1,
+     "host_cells": 1,
+     "host_pct": 0.6944444444444444,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 15,
+     "shared": 1,
+     "surrogate": [
+      0.9504105090311987,
+      0.9229885057471264,
+      0.928735632183908
+     ],
+     "surrogate_mean": 0.9340448823207445
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 21,
+     "shared": 1,
+     "surrogate": [
+      0.9536945812807882,
+      0.9252873563218391,
+      0.9251231527093596
+     ],
+     "surrogate_mean": 0.9347016967706624
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 19,
+     "shared": 1,
+     "surrogate": [
+      0.9540229885057471,
+      0.925287356321839,
+      0.9251231527093596
+     ],
+     "surrogate_mean": 0.9348111658456486
+    },
+    {
+     "order": "share",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 17,
+     "shared": 1,
+     "surrogate": [
+      0.954351395730706,
+      0.9252873563218391,
+      0.9251231527093596
+     ],
+     "surrogate_mean": 0.9349206349206348
+    },
+    {
+     "order": "cut",
+     "abc": "maponly",
+     "cover": 1.0,
+     "budget": 3,
+     "host_cells": 3,
+     "host_pct": 2.083333333333333,
+     "l1": 1.0347,
+     "core": 15,
+     "cells_before": 214,
+     "cells_after": 218,
+     "mapped_cells": 17,
+     "shared": 1,
+     "surrogate": [
+      0.954351395730706,
+      0.9252873563218391,
+      0.9251231527093596
+     ],
+     "surrogate_mean": 0.9349206349206348
+    },
+    {
+     "order": "cut",
+     "abc": "dch",
+     "cover": 1.0,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 1.1661,
+     "core": 10,
+     "cells_before": 214,
+     "cells_after": 219,
+     "mapped_cells": 22,
+     "shared": 1,
+     "surrogate": [
+      0.9492822966507177,
+      0.9177033492822966,
+      0.937799043062201
+     ],
+     "surrogate_mean": 0.9349282296650717
+    },
+    {
+     "order": "cut",
+     "abc": "classic",
+     "cover": 0.85,
+     "budget": 5,
+     "host_cells": 5,
+     "host_pct": 3.4722222222222223,
+     "l1": 1.1493,
+     "core": 21,
+     "cells_before": 214,
+     "cells_after": 229,
+     "mapped_cells": 30,
+     "shared": 1,
+     "surrogate": [
+      0.9487179487179487,
+      0.9212454212454212,
+      0.9370421245421245
+     ],
+     "surrogate_mean": 0.9356684981684982
+    },
+    {
+     "order": "fanin",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.984,
+     "core": 21,
+     "cells_before": 214,
+     "cells_after": 228,
+     "mapped_cells": 31,
+     "shared": 5,
+     "surrogate": [
+      0.9541062801932367,
+      0.9217851391764434,
+      0.932712215320911
+     ],
+     "surrogate_mean": 0.9362012115635303
+    },
+    {
+     "order": "trigger",
+     "abc": "dch",
+     "cover": 0.85,
+     "budget": 7,
+     "host_cells": 7,
+     "host_pct": 4.861111111111112,
+     "l1": 0.984,
+     "core": 21,
+     "cells_before": 214,
+     "cells_after": 228,
+     "mapped_cells": 31,
+     "shared": 5,
+     "surrogate": [
+      0.9541062801932367,
+      0.9217851391764434,
+      0.932712215320911
+     ],
+     "surrogate_mean": 0.9362012115635303
+    }
+   ],
+   "selected": {
+    "order": "fanin",
+    "abc": "maponly",
+    "cover": 1.0,
+    "budget": 5,
+    "host_cells": 5,
+    "host_pct": 3.4722222222222223,
+    "l1": 1.0905,
+    "core": 10,
+    "cells_before": 214,
+    "cells_after": 217,
+    "mapped_cells": 18,
+    "shared": 3,
+    "surrogate": [
+     0.9159420289855073,
+     0.8724637681159421,
+     0.9169082125603865
+    ],
+    "surrogate_mean": 0.9017713365539453,
+    "core_auc": [
+     0.888888888888889,
+     0.8623188405797101,
+     0.9415458937198068,
+     0.9608695652173913,
+     0.8444444444444444
+    ],
+    "core_ap": [
+     0.29008558979147214,
+     0.2484079400991166,
+     0.3631821095571096,
+     0.4218149058149058,
+     0.3384423243934877
+    ],
+    "core_base": 0.04608294930875576,
+    "cone_auc": [
+     0.8902714932126696,
+     0.8902714932126696,
+     0.9407993966817496,
+     0.9619155354449472,
+     0.8137254901960784
+    ],
+    "cone_ap": [
+     0.3064110410859637,
+     0.32685809665447674,
+     0.40065447938185494,
+     0.47117164309472004,
+     0.32130025506812787
+    ],
+    "cone_base": 0.059907834101382486
+   },
+   "oracle_in_topk": {
+    "order": "cut",
+    "abc": "maponly",
+    "cover": 1.0,
+    "budget": 7,
+    "host_cells": 7,
+    "host_pct": 4.861111111111112,
+    "l1": 1.0934,
+    "core": 10,
+    "cells_before": 214,
+    "cells_after": 219,
+    "mapped_cells": 22,
+    "shared": 3,
+    "surrogate": [
+     0.9124401913875597,
+     0.8712918660287081,
+     0.9315789473684211
+    ],
+    "surrogate_mean": 0.905103668261563,
+    "core_auc": [
+     0.8813397129186602,
+     0.8614832535885167,
+     0.9449760765550239,
+     0.9535885167464115,
+     0.8401913875598086
+    ],
+    "core_ap": [
+     0.2807032475608327,
+     0.24416781567071824,
+     0.35113032907563063,
+     0.37460554405027024,
+     0.2805409342031649
+    ],
+    "core_base": 0.045662100456621,
+    "cone_auc": [
+     0.8816280806572069,
+     0.8874159820761762,
+     0.9484690067214339,
+     0.9559372666168783,
+     0.8125466766243465
+    ],
+    "cone_ap": [
+     0.2910721134711541,
+     0.30774515123863977,
+     0.40245539295747446,
+     0.43303560679711406,
+     0.27296520248693534
+    ],
+    "cone_base": 0.0593607305936073
+   }
+  }
+ },
+ "complete": true
+}

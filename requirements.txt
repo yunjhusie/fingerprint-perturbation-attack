@@ -1,0 +1,14 @@
+# Versions this work was produced with. Later versions of each are likely to
+# work; these are the ones every number in results/ was computed under.
+numpy==2.5.1
+scikit-learn==1.9.0
+scipy==1.18.0
+networkx==3.6.1
+torch==2.13.0
+torch-geometric==2.6.1
+
+# Yosys 0.68 (with its bundled ABC) does the re-synthesis, the technology mapping
+# and the equivalence proofs. The scripts call the WebAssembly build first and a
+# native build second; either works:
+yowasp-yosys==0.68.0.0.post1208
+# or a native Yosys 0.68 from https://github.com/YosysHQ/yosys on PATH.

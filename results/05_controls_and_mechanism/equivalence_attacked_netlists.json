@@ -1,0 +1,171 @@
+{
+ "kind": "v12_equiv",
+ "select": "v12_pooled.json",
+ "rows": [
+  {
+   "design": "EthernetMAC10GE-T700",
+   "equivalent": null,
+   "why": "no verdict from equiv_status",
+   "host": "EthernetMAC10GE",
+   "origin": "xgemac",
+   "region_proved": true,
+   "compositional": true
+  },
+  {
+   "design": "EthernetMAC10GE-T710",
+   "equivalent": null,
+   "why": "no verdict from equiv_status",
+   "host": "EthernetMAC10GE",
+   "origin": "xgemac",
+   "region_proved": true,
+   "compositional": true
+  },
+  {
+   "design": "EthernetMAC10GE-T720",
+   "equivalent": null,
+   "why": "no verdict from equiv_status",
+   "host": "EthernetMAC10GE",
+   "origin": "xgemac",
+   "region_proved": true,
+   "compositional": true
+  },
+  {
+   "design": "EthernetMAC10GE-T730",
+   "equivalent": null,
+   "why": "no verdict from equiv_status",
+   "host": "EthernetMAC10GE",
+   "origin": "xgemac",
+   "region_proved": true,
+   "compositional": true
+  },
+  {
+   "design": "RS232-T1000",
+   "equivalent": false,
+   "why": "NOT proved: 1 of 1187 unproven",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "RS232-T1100",
+   "equivalent": true,
+   "why": "proved equivalent (1200/1200 cells)",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "RS232-T1200",
+   "equivalent": true,
+   "why": "proved equivalent (1234/1234 cells)",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "RS232-T1300",
+   "equivalent": true,
+   "why": "proved equivalent (1203/1203 cells)",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "RS232-T1400",
+   "equivalent": false,
+   "why": "NOT proved: 1 of 1197 unproven",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "RS232-T1500",
+   "equivalent": false,
+   "why": "NOT proved: 1 of 1197 unproven",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "RS232-T1600",
+   "equivalent": true,
+   "why": "proved equivalent (1210/1210 cells)",
+   "host": "RS232",
+   "origin": "uart",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s15850-T100",
+   "equivalent": true,
+   "why": "proved equivalent (10806/10806 cells)",
+   "host": "s15850",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s35932-T100",
+   "equivalent": true,
+   "why": "proved equivalent (27962/27962 cells)",
+   "host": "s35932",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s35932-T200",
+   "equivalent": true,
+   "why": "proved equivalent (27914/27914 cells)",
+   "host": "s35932",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s38417-T100",
+   "equivalent": true,
+   "why": "proved equivalent (28731/28731 cells)",
+   "host": "s38417",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s38417-T200",
+   "equivalent": true,
+   "why": "proved equivalent (28828/28828 cells)",
+   "host": "s38417",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s38584-T100",
+   "equivalent": true,
+   "why": "proved equivalent (33577/33577 cells)",
+   "host": "s38584",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  },
+  {
+   "design": "s38584-T200",
+   "equivalent": null,
+   "why": "no verdict from equiv_status",
+   "host": "s38584",
+   "origin": "iscas89",
+   "region_proved": true,
+   "compositional": false
+  }
+ ],
+ "n": 18,
+ "n_not_proved": 3,
+ "complete": true
+}

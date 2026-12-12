@@ -1,0 +1,414 @@
+{
+ "build": "logs/build_cosyn_hostlib.json",
+ "per_design": {
+  "EthernetMAC10GE-T700": {
+   "ports": {
+    "instances": 102060,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 20,
+   "dangling": {
+    "shipped": [
+     0,
+     13
+    ],
+    "cosyn": [
+     0,
+     20
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": null,
+   "equivalence_note": "no verdict from equiv_status"
+  },
+  "EthernetMAC10GE-T710": {
+   "ports": {
+    "instances": 102060,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 7,
+   "dangling": {
+    "shipped": [
+     0,
+     13
+    ],
+    "cosyn": [
+     0,
+     7
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": null,
+   "equivalence_note": "no verdict from equiv_status"
+  },
+  "EthernetMAC10GE-T720": {
+   "ports": {
+    "instances": 102060,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 8,
+   "dangling": {
+    "shipped": [
+     0,
+     13
+    ],
+    "cosyn": [
+     0,
+     8
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": null,
+   "equivalence_note": "no verdict from equiv_status"
+  },
+  "EthernetMAC10GE-T730": {
+   "ports": {
+    "instances": 102060,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 8,
+   "dangling": {
+    "shipped": [
+     0,
+     13
+    ],
+    "cosyn": [
+     0,
+     8
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": null,
+   "equivalence_note": "no verdict from equiv_status"
+  },
+  "RS232-T1000": {
+   "ports": {
+    "instances": 215,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 67,
+   "dangling": {
+    "shipped": [
+     0,
+     13
+    ],
+    "cosyn": [
+     3,
+     67
+    ]
+   },
+   "dangling_over_baseline": 0.0448,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (880/880 cells)"
+  },
+  "RS232-T1100": {
+   "ports": {
+    "instances": 216,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 48,
+   "dangling": {
+    "shipped": [
+     0,
+     12
+    ],
+    "cosyn": [
+     0,
+     48
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (889/889 cells)"
+  },
+  "RS232-T1200": {
+   "ports": {
+    "instances": 216,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 25,
+   "dangling": {
+    "shipped": [
+     0,
+     14
+    ],
+    "cosyn": [
+     0,
+     25
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (890/890 cells)"
+  },
+  "RS232-T1300": {
+   "ports": {
+    "instances": 213,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 30,
+   "dangling": {
+    "shipped": [
+     0,
+     9
+    ],
+    "cosyn": [
+     0,
+     30
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (865/865 cells)"
+  },
+  "RS232-T1400": {
+   "ports": {
+    "instances": 215,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 52,
+   "dangling": {
+    "shipped": [
+     0,
+     13
+    ],
+    "cosyn": [
+     0,
+     52
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (890/890 cells)"
+  },
+  "RS232-T1500": {
+   "ports": {
+    "instances": 216,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 67,
+   "dangling": {
+    "shipped": [
+     0,
+     14
+    ],
+    "cosyn": [
+     2,
+     67
+    ]
+   },
+   "dangling_over_baseline": 0.0299,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (891/891 cells)"
+  },
+  "RS232-T1600": {
+   "ports": {
+    "instances": 214,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 30,
+   "dangling": {
+    "shipped": [
+     0,
+     12
+    ],
+    "cosyn": [
+     0,
+     30
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (858/858 cells)"
+  },
+  "s15850-T100": {
+   "ports": {
+    "instances": 2182,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 333,
+   "dangling": {
+    "shipped": [
+     1,
+     27
+    ],
+    "cosyn": [
+     12,
+     333
+    ]
+   },
+   "dangling_over_baseline": -0.001,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (6294/6294 cells)"
+  },
+  "s35932-T100": {
+   "ports": {
+    "instances": 5441,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 12,
+   "dangling": {
+    "shipped": [
+     2,
+     15
+    ],
+    "cosyn": [
+     1,
+     12
+    ]
+   },
+   "dangling_over_baseline": -0.05,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (19141/19141 cells)"
+  },
+  "s35932-T200": {
+   "ports": {
+    "instances": 5438,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 21,
+   "dangling": {
+    "shipped": [
+     1,
+     16
+    ],
+    "cosyn": [
+     0,
+     21
+    ]
+   },
+   "dangling_over_baseline": -0.0625,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (21217/21217 cells)"
+  },
+  "s35932-T300": {
+   "build_error": "Trojan drives nothing in the host"
+  },
+  "s38417-T100": {
+   "ports": {
+    "instances": 5341,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 349,
+   "dangling": {
+    "shipped": [
+     0,
+     12
+    ],
+    "cosyn": [
+     0,
+     349
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (17330/17330 cells)"
+  },
+  "s38417-T200": {
+   "ports": {
+    "instances": 5344,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 107,
+   "dangling": {
+    "shipped": [
+     0,
+     15
+    ],
+    "cosyn": [
+     0,
+     107
+    ]
+   },
+   "dangling_over_baseline": 0.0,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (17338/17338 cells)"
+  },
+  "s38417-T300": {
+   "build_error": "Trojan drives nothing in the host"
+  },
+  "s38584-T100": {
+   "ports": {
+    "instances": 6482,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 16,
+   "dangling": {
+    "shipped": [
+     1,
+     9
+    ],
+    "cosyn": [
+     0,
+     16
+    ]
+   },
+   "dangling_over_baseline": -0.1111,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (16589/16589 cells)"
+  },
+  "s38584-T200": {
+   "ports": {
+    "instances": 6556,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 314,
+   "dangling": {
+    "shipped": [
+     3,
+     83
+    ],
+    "cosyn": [
+     0,
+     314
+    ]
+   },
+   "dangling_over_baseline": -0.0361,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (16959/16959 cells)"
+  },
+  "s38584-T300": {
+   "ports": {
+    "instances": 7204,
+    "mismatched": 0,
+    "worst": {}
+   },
+   "trojan_cells": 1,
+   "dangling": {
+    "shipped": [
+     20,
+     731
+    ],
+    "cosyn": [
+     0,
+     1
+    ]
+   },
+   "dangling_over_baseline": -0.0274,
+   "equivalent": true,
+   "equivalence_note": "proved equivalent (16585/16585 cells)"
+  }
+ },
+ "complete": true,
+ "failures": {
+  "build": 2
+ }
+}

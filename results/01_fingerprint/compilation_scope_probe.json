@@ -1,0 +1,72 @@
+{
+  "results": {
+    "Trojan block": {
+      "ap": 0.06303345666848807,
+      "auc": 0.6459875429414829,
+      "auc_sd": 0.024569515641127988,
+      "base_rate": 0.03364035636679101
+    },
+    "control: a host block relabelled": {
+      "ap": 0.05962593762882215,
+      "auc": 0.4592779263846611,
+      "auc_sd": 0.04507122865101957
+    }
+  },
+  "verdict": "between the two, and nothing should be claimed from it",
+  "designs": [
+    {
+      "name": "RS232-T1000",
+      "positive": "tjblk",
+      "n": 802,
+      "npos": 29
+    },
+    {
+      "name": "RS232-T1200",
+      "positive": "tjblk",
+      "n": 830,
+      "npos": 59
+    },
+    {
+      "name": "RS232-T1300",
+      "positive": "tjblk",
+      "n": 796,
+      "npos": 21
+    },
+    {
+      "name": "RS232-T1400",
+      "positive": "tjblk",
+      "n": 816,
+      "npos": 43
+    },
+    {
+      "name": "RS232-T1700",
+      "positive": "tjblk",
+      "n": 807,
+      "npos": 16
+    },
+    {
+      "name": "RS232-T1900",
+      "positive": "tjblk",
+      "n": 838,
+      "npos": 52
+    },
+    {
+      "name": "RS232-T2000",
+      "positive": "tjblk",
+      "n": 815,
+      "npos": 26
+    },
+    {
+      "name": "s15850-T100",
+      "positive": "tjblk",
+      "n": 4271,
+      "npos": 4
+    },
+    {
+      "name": "s35932-T200",
+      "positive": "tjblk",
+      "n": 12762,
+      "npos": 22
+    }
+  ]
+}

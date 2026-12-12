@@ -1,0 +1,82 @@
+{
+ "cell type only": {
+  "vendor": 0.09572690252938455,
+  "resynth": 0.014354732494312553,
+  "survival": 0.1499550504092221,
+  "vendor_auc": 0.7441295403071254,
+  "resynth_auc": 0.49708536662293384,
+  "survival_auc_above_chance": -0.011938880372278677,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "degree only": {
+  "vendor": 0.07801878968852564,
+  "resynth": 0.06499118260933875,
+  "survival": 0.8330196208990552,
+  "vendor_auc": 0.6856031468343198,
+  "resynth_auc": 0.6159811633611241,
+  "survival_auc_above_chance": 0.624887914560283,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "distance only": {
+  "vendor": 0.10406292633483871,
+  "resynth": 0.015710500751385217,
+  "survival": 0.15097116047682752,
+  "vendor_auc": 0.622679239550806,
+  "resynth_auc": 0.4290034148280408,
+  "survival_auc_above_chance": -0.5787171931609255,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "TrojanSAINT's set": {
+  "vendor": 0.25454581195621795,
+  "resynth": 0.06221232056505428,
+  "survival": 0.24440520190430334,
+  "vendor_auc": 0.7700745559277332,
+  "resynth_auc": 0.501923467021431,
+  "survival_auc_above_chance": 0.007121985315586941,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "SCOAP only": {
+  "vendor": 0.04733257242471964,
+  "resynth": 0.08486252005674338,
+  "survival": 1.7928989638522916,
+  "vendor_auc": 0.5197126833900658,
+  "resynth_auc": 0.6470410394591383,
+  "survival_auc_above_chance": 7.459209715367284,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "cone only": {
+  "vendor": 0.26082750045271585,
+  "resynth": 0.28662139523867347,
+  "survival": 1.0988925429304326,
+  "vendor_auc": 0.6882882056006389,
+  "resynth_auc": 0.6766090155124455,
+  "survival_auc_above_chance": 0.9379717383203222,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "SCOAP + cone": {
+  "vendor": 0.08711430592365611,
+  "resynth": 0.22718751118545655,
+  "survival": 2.6079242528150957,
+  "vendor_auc": 0.6237162649226687,
+  "resynth_auc": 0.6920958003951211,
+  "survival_auc_above_chance": 1.5527125759510627,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ },
+ "all of it": {
+  "vendor": 0.21473418732199026,
+  "resynth": 0.21571750267725254,
+  "survival": 1.004579221257339,
+  "vendor_auc": 0.7392436533378615,
+  "resynth_auc": 0.7740314897534344,
+  "survival_auc_above_chance": 1.145407562249709,
+  "vendor_base": 0.029759941914128934,
+  "resynth_base": 0.01519901345185951
+ }
+}
